@@ -18,19 +18,19 @@ Open `index.html` in a browser (offline copy and install only work when hosted).
 
 ## What it does
 - **Title screen:** play, clicker mode, settings, full screen. Pixel cats wander in the background.
-- **Toolbar** (bottom of the room): menu, cats, decorate, shop (clicker mode), music, full screen (desktop).
-- **Menu:** back to the room, my cats, decorate, shop, settings, how to play, quit. Every panel has a close button; Esc closes panels on desktop.
+- **Toolbar** (bottom of the room): menu, cats, decorate, music, full screen (desktop).
+- **Menu:** back to the room (or clicker), my cats, decorate, settings, how to play, quit. Every panel has a close button; Esc closes panels on desktop.
 - **How to play** card shows the first time you play (`cfg.seen`) and is in the menu.
 - **Hover labels** (mouse only): clickable objects get an outline and a label like "lamp: on or off".
-- **Room:** 3 cats by default (1 to 5), a day/night window, lamp, radio, plant, fishbowl, yarn ball. A second Christmas room swaps in a big tree, record player and its own music.
+- **Room:** 3 cats by default (1 to 5), a day/night window, lamp, radio, plant, fishbowl, yarn ball. Four rooms, each with its own music: cozy, Christmas (tree, record player), sunroom (bird feeder, wind chime, plants, tea; cats nap in the sun patch by day) and library (bookshelf, fireplace, rainy window, globe; cats nap by a lit fire).
 - **Interaction:** pet or drag cats, tap the floor for a treat, tap objects. Taps only count if you did not drag.
 - **Music:** four songs plus the Christmas tune, all synthesized with the Web Audio API (no audio files).
 - **Meows:** five synthesized sounds, up to 6 recorded or uploaded ones, a per-cat choice, and a "same for all" option. Frequency setting from very often to never.
 - **My cats:** pick a cat card, add a cat (up to 5) or remove one. Name, color, hat, hat color, meow. "Make a new color" opens Create for that cat and puts the color on the cat when saved.
 - **Create:** custom cat colors (fur, pattern, pattern or shading color, second patch color for calico, eyes, meow). "Start from a color" seeds the form.
 - **Color from a photo:** shows the photo, makes a guess (ignores the background by leaving out colors that fill the photo's edges, then groups the remaining colors and picks fur, pattern and pattern type), and lets you tap the photo to fix fur, pattern or eyes.
-- **Decorate mode:** a tray at the bottom lists every item with its name (clicker items show their shop price until bought). Drag objects, copy or delete the selected one. Max 8 added items. Hide cats, reset room (tap twice), done. The room shrinks a little so the tray never covers it.
-- **Cat clicker mode:** clicking cats and treats earns fish. A shop sells boosts (paw power, toy mouse, laser pointer), decor and treats.
+- **Decorate mode:** a tray at the bottom lists every item with its name (locked items show how many clicker fish unlock them). Drag objects, copy or delete the selected one. Max 8 added items. Hide cats, reset room (tap twice), done. The room shrinks a little so the tray never covers it.
+- **Cat clicker mode:** its own screen, not a room. One big, detailed version of one of your cats (arrows switch cats) on a plain background, with the shop always open beside it (below it on phones). Shop tabs: boosts (`UPG`: paw power, toy mouse, laser pointer, cat tree, fish pond, cat café), treats (`TRT`: tuna 2x for 30 s, cake 5x for 15 s), room decor (unlocks items for decorate mode), backgrounds (`BGS`). A golden fish swims by every 45 to 95 seconds for a bonus. Coming back pays half the fish you would have earned, for up to 8 hours. Space or Enter taps the cat.
 - **Clock:** 12 or 24 hour, or a Christmas countdown.
 - **Mobile:** full screen, swipe to scroll the room, toolbar at the bottom. The canvas is taller on touch screens (see `H` and `FY`).
 - **Desktop:** Esc opens the menu. Full screen is in the toolbar, title screen and settings.
@@ -38,12 +38,13 @@ Open `index.html` in a browser (offline copy and install only work when hosted).
 ## Code map (all inside the one `<script>` block)
 - **Setup:** canvas `cv`, size constants `W`, `H`, `FY` (floor limit), helper `R()` that draws a filled rectangle.
 - **Audio:** `tone`, `sched`, `schedX`, `schedY` (music), `voice` and `VOX` (meows), `playRec` and `REC` (recordings).
-- **Data:** `COLORS` (cat colors), `EXTRA` (create presets), `HATS`, `PAL`, `cfg` (settings), `items2` (placed objects), `OFF` (moved room objects), `CK` (clicker state).
-- **Sprites:** `SPR`, `drawCat`, `hat`, `pc` (pattern colors). Cats are drawn pixel by pixel from small text maps.
-- **Rooms:** `room()` and `roomX()` (Christmas). Objects use `OBJ(i)` so they can be moved.
+- **Data:** `COLORS` (cat colors; built-ins end at `NB`, custom colors follow, and `load()` shifts saved indexes if `NB` grows), `EXTRA` (create presets), `HATS`, `PAL`, `cfg` (settings), `items2` (placed objects), `OFF` (moved room objects), `CK` (clicker state).
+- **Sprites:** `SPR`, `drawCat`, `hat`, `pc` (pattern colors). Cats are drawn pixel by pixel from small text maps. Patterns `pt`: 0 solid, 1 tabby, 2 spots, 3 patches, 4 tuxedo, 5 calico, 6 points, 7 tabby & white.
+- **Rooms:** `room()` dispatches to `roomX()` (Christmas), `roomS()` (sunroom), `roomL()` (library). `ROOMS`, `ROOMSONG`, `ROOMBG`, `HITS` (clickable areas per room) and `lit()` are per-room tables. Objects use `OBJ(i)` so they can be moved.
+- **Clicker:** `CK` (fish, levels `lv`, unlocks `unl`, chosen cat, background, boost), `bcGrid` (body regions of the big cat) and `bcPaint` (patterns, shading, face, hats), `ckEnter` (away earnings), `ckTap`, `goldFish`, `renderCk` (shop), `mult`, `rate`, `pwr`.
 - **Loop:** `upd(dt)` for behavior, `draw()` for rendering.
 - **Input:** one `pointerdown` handler records the tap, then `tapAct` runs it only on a clean release. `drag`, `editDown` and `edMove` handle dragging.
-- **Screens:** `setMode` switches title, play and pause. `openPanel(id)` shows a panel over the room and `closePanel` goes back (create goes back to my cats, photo goes back to create). `renderSet`, `renderCats`, `renderCr`, `renderPh`, `renderShop` build the panels. `ICONS` holds the toolbar and menu pixel icons.
+- **Screens:** `setMode` switches title, play and pause. `openPanel(id)` shows a panel over the room and `closePanel` goes back (create goes back to my cats, photo goes back to create). `renderSet`, `renderCats`, `renderCr`, `renderPh`, `renderCk` build the panels. `ICONS` holds the toolbar and menu pixel icons.
 - **Photo colors:** `openPhoto`, `autoColor`, `kmeans`, `sample`.
 - **App:** service worker registration and the update banner are at the end of the script.
 - **Saving:** `save()` and `load()` use localStorage keys `ccg1` (main), `ccg1r` (recordings), `ccg1c` (custom colors).
@@ -53,4 +54,4 @@ Open `index.html` in a browser (offline copy and install only work when hosted).
 - Recording needs microphone permission, which some embedded views block (including the claude.ai preview).
 - The photo guess works best with the cat filling the middle of the picture. Tapping the photo always fixes it.
 - Clicker prices and rewards are first guesses and may need tuning.
-- Ideas not built yet: more rooms, seasonal items, clicker balancing, app store versions (PWABuilder can wrap the hosted app for Google Play, the Microsoft Store and the App Store, and those versions still update themselves because they load the hosted site).
+- Ideas not built yet: seasonal items, clicker balancing, app store versions (PWABuilder can wrap the hosted app for Google Play, the Microsoft Store and the App Store, and those versions still update themselves because they load the hosted site).
