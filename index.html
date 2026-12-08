@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
-<title>Cozy Cats</title>
+<title>untitled cat game</title>
+<meta name="claude:search" content="A cozy pixel-art cat toy: pet, carry and dress up little cats in a warm room with a day and night window, lamp, radio and fishbowl. Decorate with cat towers and bowls, make custom cat colors from a photo, and play a clicker mode that earns fish for a shop. Soft synthesized music and meows.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="cat game"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#3b2f5c">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -109,7 +111,7 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
  <div id="pk"><button data-add="tower"><canvas class="ic" width="28" height="40"></canvas>cat tower</button><button data-add="food"><canvas class="ic" width="28" height="16"></canvas>food bowl</button><button data-add="water"><canvas class="ic" width="28" height="16"></canvas>water bowl</button><button data-add="bed"><canvas class="ic" width="32" height="12"></canvas>cat bed<small></small></button><button data-add="plant"><canvas class="ic" width="32" height="20"></canvas>plant<small></small></button><button data-add="scratch"><canvas class="ic" width="32" height="22"></canvas>scratch post<small></small></button><button data-add="sofa"><canvas class="ic" width="34" height="18"></canvas>sofa<small></small></button></div>
  <div class="acts"><button id="hc">hide cats</button><button id="rr">reset room</button><button id="sv" class="pri">done</button></div></div>
 <div id="ob"><button id="cp" aria-label="copy"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M5 1h9v11H5zM2 4h2v10h8v2H2z"/></svg></button><button id="tr" aria-label="delete"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M5 1h6v2h4v2H1V3h4zM3 6h10l-1 9H4z"/></svg></button></div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status"></div><div id="upd" class="hid" role="status">a new version is ready <button id="updb" class="pri">update</button><button id="updx" aria-label="later">later</button></div>
 <div id="ov"><canvas id="tb" width="192" height="108"></canvas>
 <div id="title" class="scr"><h1>untitled cat game</h1><button id="play" class="big pri">play</button><button id="clk" class="big">clicker mode</button><button id="st1" class="big">settings</button><button id="fsb" class="deskonly">full screen</button></div>
 <div id="pause" class="scr hid"><div class="hd"><span class="sp"></span><h2>menu</h2><button class="x" data-close aria-label="close">&times;</button></div><div class="menu">
@@ -129,6 +131,7 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 <input type="file" id="up" accept="audio/*" hidden><input type="file" id="ph" accept="image/*" hidden>
 </div>
 <script>
+const APP_VERSION='2026.12.08-0119';
 const cv=document.getElementById('c'),W=192,H=matchMedia('(pointer:coarse),(max-width:800px)').matches?140:108,FY=H-4,RO=(H-108)>>1;cv.height=H;let ctx=cv.getContext('2d');
 const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
 let night=false,lamp=true,T=0,sway=0;
@@ -462,7 +465,7 @@ function showHelp(){const t=mob.matches?'tap':'click',L=[['♥',`${t} a cat to p
 /* settings */
 let stab=0;
 function renderSet(){let h='<div class="tabs">'+['general','sound'].map((t,i)=>`<button data-a="t" data-v="${i}" aria-pressed="${stab===i}">${t}</button>`).join('')+'</div>';
- if(stab===0)h+=`<div class="sec"><h3>room</h3><div class="row">${['cozy','christmas <span style="color:#ffd166">limited time</span>'].map((t,i)=>`<button data-a="r" data-v="${i}" aria-pressed="${cfg.room===i}">${t}</button>`).join('')}</div></div><div class="sec"><h3>how many cats</h3><div class="row">${[1,2,3,4,5].map(n=>`<button data-a="n" data-v="${n}" aria-pressed="${cfg.n===n}">${n}</button>`).join('')}</div></div><div class="sec"><h3>clock</h3><div class="row">${clockBtns()}</div></div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div>`;
+ if(stab===0)h+=`<div class="sec"><h3>room</h3><div class="row">${['cozy','christmas <span style="color:#ffd166">limited time</span>'].map((t,i)=>`<button data-a="r" data-v="${i}" aria-pressed="${cfg.room===i}">${t}</button>`).join('')}</div></div><div class="sec"><h3>how many cats</h3><div class="row">${[1,2,3,4,5].map(n=>`<button data-a="n" data-v="${n}" aria-pressed="${cfg.n===n}">${n}</button>`).join('')}</div></div><div class="sec"><h3>clock</h3><div class="row">${clockBtns()}</div></div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div><p class="note">version ${APP_VERSION}</p>`;
  else h+=sndTab()+`<div class="sec"><h3>how often cats meow</h3><div class="row"><select id="mf" aria-label="how often cats meow">${opt2(FREQS,cfg.freq)}</select></div><p class="note">choose each cat's meow in my cats.</p></div>`+recTab();
  $('setbody').innerHTML=h}
 $('setbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,v=+b.dataset.v;
@@ -588,6 +591,13 @@ cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t||mode!=='play')r
  const onC=cats.some(c=>x>c.x-10&&x<c.x+10&&y>c.y-15&&y<c.y+2),onO=items2.some(q=>{const b=ib(q);return x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]})||(cfg.room?hitsX:hits).some(o=>{const d=OFF[cfg.room][o.o];return !d[2]&&x>=o.x+d[0]&&x<=o.x+o.w+d[0]&&y>=o.y+d[1]&&y<=o.y+o.h+d[1]});
  if(edit?onO:onC)e.preventDefault()},{passive:false});
 setMode('title');
+/* app install and updates: the service worker keeps an offline copy and fetches new versions */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ const hadSW=!!navigator.serviceWorker.controller;let shown=false;
+ navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{});
+ // a newer version took over while the game was open: offer a reload (the title screen reloads by itself)
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||shown)return;shown=true;if(mode==='title'&&!panel){save();location.reload();return}$('upd').classList.remove('hid')});
+ $('updb').onclick=()=>{save();location.reload()};$('updx').onclick=()=>$('upd').classList.add('hid')}
 </script>
 </body>
 </html>

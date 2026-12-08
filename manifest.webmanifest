@@ -1,0 +1,17 @@
+{
+  "name": "untitled cat game",
+  "short_name": "cat game",
+  "description": "A cozy pixel room full of cats to pet, dress up and decorate for.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#3b2f5c",
+  "theme_color": "#3b2f5c",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
