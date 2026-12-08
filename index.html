@@ -87,9 +87,9 @@ svg.i{width:22px;height:22px;flex:none;shape-rendering:crispEdges}
 #cktop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;display:flex;gap:6px;z-index:3}#cktop button{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center}
 #ckn{font-family:'VT323',ui-monospace,monospace;font-size:clamp(44px,8vw,80px);line-height:.9;display:flex;align-items:center;gap:12px}#ckn svg{width:.55em;height:.55em}
 #ckr{font-size:16px;opacity:.85;text-align:center}#ckboost{color:var(--gold);font-size:17px}
-#ckc{height:min(54vh,80vw);aspect-ratio:64/74;width:auto;image-rendering:pixelated;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ckc{height:min(58vh,80vw);aspect-ratio:64/74;width:auto;image-rendering:pixelated;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #ckpick{display:flex;align-items:center;gap:12px;font-size:20px}#ckpick button{width:40px;height:40px;padding:0;font-size:24px}
-#cks{width:min(380px,38vw);background:var(--panel);border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto}#cks h2{text-align:center}
+#cks{position:absolute;top:0;right:0;bottom:0;width:min(400px,92vw);z-index:5;background:#181222;border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .2s,visibility .2s}#cks.open{transform:none;visibility:visible}#ckshop{position:absolute;right:calc(env(safe-area-inset-right,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:3;display:flex;gap:8px;align-items:center;font-size:20px;padding:8px 16px}#ckshop svg{width:22px;height:22px}#ckbadge{background:#ff6f91;color:#fff;font-size:14px;padding:0 6px;min-width:22px;text-align:center;line-height:20px}
 #cks-b{display:flex;flex-direction:column;gap:8px}
 .it{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px solid rgba(246,231,212,.3);padding:7px 9px}
 .it b{font-weight:500;display:block}.it small{opacity:.75;font-size:13px}.it .lv{color:var(--gold);font-size:14px}
@@ -117,7 +117,7 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 #hud{top:calc(env(safe-area-inset-top,0px) + 52px)}
 #clock{font-size:26px;left:calc(env(safe-area-inset-left,0px) + 8px);transform:none}
 .scr{width:100%;max-width:520px}
-#ckv{flex-direction:column}#ckst{padding-top:58px}#cks{width:auto;height:42vh;height:42dvh;border-left:0;border-top:2px solid var(--ink);padding:10px}#cks h2{display:none}#cks .tabs{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start}#ckgoal{font-size:12px;margin-top:0;padding:3px 6px}#cks .tabs button{flex:none;font-size:14px;padding:4px 8px}#ckc{height:min(30vh,30dvh,78vw)}
+#ckv{flex-direction:column}#ckst{padding-top:58px}#cks{top:auto;left:0;width:auto;height:62vh;height:62dvh;border-left:0;border-top:2px solid var(--ink);padding:10px;transform:translateY(100%)}#cks .hd{margin-bottom:-4px}#ckshop{font-size:17px;padding:6px 12px}#cks .tabs{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start}#ckgoal{font-size:12px;margin-top:0;padding:3px 6px}#cks .tabs button{flex:none;font-size:14px;padding:4px 8px}#ckc{height:min(46vh,46dvh,84vw)}
 }
 </style>
 </head>
@@ -130,7 +130,8 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
  <div id="ckn"><svg class="i" data-ic="fish"></svg><span id="ckn-v">0</span></div><div id="ckr"></div><div id="ckcombo" hidden></div><div id="ckboost" hidden></div><div id="ckgoal"></div>
  <canvas id="ckc" width="64" height="74" aria-label="your cat. tap to catch fish"></canvas>
  <div id="ckpick"><button id="ckprev" aria-label="previous cat">&lsaquo;</button><span id="ckname"></span><button id="cknext" aria-label="next cat">&rsaquo;</button></div>
-</div><aside id="cks" aria-label="shop"><h2>shop</h2><div id="cks-b"></div></aside></div>
+</div><button id="ckshop" aria-expanded="false" aria-controls="cks"><svg class="i" data-ic="fish"></svg>shop<span id="ckbadge" hidden></span></button>
+<aside id="cks" aria-label="shop"><div class="hd"><span class="sp"></span><h2>shop</h2><button class="x" id="cks-x" aria-label="close the shop">&times;</button></div><div id="cks-b"></div></aside></div>
 <div id="mp" class="scr hid"><div class="hd"><span class="sp"></span><h2>music</h2><button class="x" id="mc" aria-label="close">&times;</button></div><select id="sg" aria-label="song"><option value="off">music off</option></select></div>
 <div id="em" class="hid"><div id="emtip">drag things to move them &middot; tap one to copy or delete it &middot; <span id="emn"></span></div>
  <div id="pk"><button data-add="tower"><canvas class="ic" width="28" height="40"></canvas>cat tower</button><button data-add="food"><canvas class="ic" width="28" height="16"></canvas>food bowl</button><button data-add="water"><canvas class="ic" width="28" height="16"></canvas>water bowl</button><button data-add="bed"><canvas class="ic" width="32" height="12"></canvas>cat bed<small></small></button><button data-add="plant"><canvas class="ic" width="32" height="20"></canvas>plant<small></small></button><button data-add="scratch"><canvas class="ic" width="32" height="22"></canvas>scratch post<small></small></button><button data-add="sofa"><canvas class="ic" width="34" height="18"></canvas>sofa<small></small></button></div>
@@ -876,7 +877,7 @@ function setMode(m){if(m==='play'||m==='clicker')base=m;mode=m;panel=null;back=n
 function openPanel(id,sub){if(!sub){prev=mode;back=null}panel=id;$('mp').classList.add('hid');const o=$('ov');o.style.display='flex';o.style.background=mode==='title'?'#3b2f5c':'';$('tb').style.display=mode==='title'?'block':'none';showOnly(id);$('tbar').classList.add('hid');if(!sub)$(id).scrollTop=0}
 function closePanel(){const p=panel;if(!p&&mode==='pause')return setMode(base);if(p==='cr')return crBack==='mk'?openMk(true):openCats(true);if(p==='phs'){if(PH&&PH.bak)cs=PH.bak;return openCr()}if(back){const f=back;back=null;return f()}setMode(prev)}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closePanel);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mp').classList.contains('hid'))return $('mp').classList.add('hid');if(panel)return closePanel();if(mode==='play'){if(photo)photoMode(false);else if(edit)setEdit(false);else setMode('pause')}else if(mode==='clicker')setMode('pause');else if(mode==='pause')setMode(base)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mp').classList.contains('hid'))return $('mp').classList.add('hid');if(panel)return closePanel();if(mode==='play'){if(photo)photoMode(false);else if(edit)setEdit(false);else setMode('pause')}else if(mode==='clicker'){if($('cks').classList.contains('open'))shopOpen(false);else setMode('pause')}else if(mode==='pause')setMode(base)});
 /* toolbar and menu */
 function syncMu(){}
 function openMp(){$('sg').value=music?String(song):'off';$('mp').classList.remove('hid')}
@@ -995,7 +996,7 @@ $('ph').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openPhoto(
 let ckT={blink:0,nb:2,happy:0,ear:0,ne:5,hop:0},ckP=[],ckTab=0,goldT=rnd(25,50),ckLast='';
 const ckCat=()=>{if(CK.cat>=cfg.n)CK.cat=0;const s=cfg.cats[CK.cat];return{...COLORS[s.c]||COLORS[0],h:s.h,k:s.k,m:s.m|0,name:s.name||DEF[CK.cat]}};
 function ckBg(){const b=BGS[CK.bg]||BGS[0];$('ckv').style.background=(b.i?b.i+',':'')+b.c}
-function ckEnter(){ckBg();ckName();renderCk();const now=Date.now();if(CK.last&&rate()>0){const s=Math.min(8*3600,(now-CK.last)/1000);if(s>60){const n=Math.floor(s*rate()*.5);if(n>0){CK.c+=n;CK.t+=n;setTimeout(()=>toast('while you were away, '+ckCat().name+' caught '+fmt(n)+' fish'),400)}}}CK.last=now;
+function ckEnter(){shopOpen(false);ckBg();ckName();renderCk();const now=Date.now();if(CK.last&&rate()>0){const s=Math.min(8*3600,(now-CK.last)/1000);if(s>60){const n=Math.floor(s*rate()*.5);if(n>0){CK.c+=n;CK.t+=n;setTimeout(()=>toast('while you were away, '+ckCat().name+' caught '+fmt(n)+' fish'),400)}}}CK.last=now;
  if(!cfg.seenCk)setTimeout(()=>{if(mode==='clicker'&&!panel&&!cfg.seenCk){cfg.seenCk=true;save();showHelp()}},700)}
 function ckName(){const lv=flv(CK.cat);$('ckname').textContent=ckCat().name+(lv?' '+'\u2665'.repeat(lv):'');$('ckname').title=lv?'friendship makes taps '+(1+lv/10).toFixed(1)+'\u00d7 stronger':'';$('ckprev').hidden=$('cknext').hidden=cfg.n<2}
 function ckUpd(dt){const t=ckT;t.nb-=dt;if(t.nb<=0){t.blink=.14;t.nb=rnd(2,5)}t.blink=Math.max(0,t.blink-dt);t.happy=Math.max(0,t.happy-dt);t.hop=Math.max(0,t.hop-dt*6);t.ne-=dt;if(t.ne<=0){t.ear=.25;t.ne=rnd(4,9)}t.ear=Math.max(0,t.ear-dt);
@@ -1020,7 +1021,11 @@ function renderCk(){const tabs=['goals','boosts','treats','decor','backgrounds']
  else if(ckTab===3)h+=Object.keys(DECO).map(k=>CK.unl[k]?it(DECO[k][0],'unlocked! place it in decorate','<span class="own">owned</span>'):DECO[k][2]>CK.g?it(DECO[k][0],lk(DECO[k][2]),lkb(DECO[k][2])):it(DECO[k][0],'unlocks it for decorating your room',buy('dc',k,DECO[k][1]))).join('');
  else h+=BGS.map((b,i)=>it(`<span class="dot" style="background:${b.c}"></span> ${b.n}`,CK.bg===i?'in use':CK.bgs[i]?'yours':b.a?'earn it with an achievement':(b.g||0)>CK.g?lk(b.g):'a new background',CK.bg===i?'<span class="own">in use</span>':CK.bgs[i]?`<button data-a="bgu" data-k="${i}">use</button>`:b.a?'<span class="own">achievement</span>':(b.g||0)>CK.g?lkb(b.g):buy('bg',i,b.p))).join('');
  $('cks-b').innerHTML=h;iconize($('cks-b'));ckAfford()}
-function ckAfford(){document.querySelectorAll('#cks-b .buy').forEach(b=>b.disabled=CK.c<+b.dataset.p)}
+function ckAfford(){document.querySelectorAll('#cks-b .buy').forEach(b=>b.disabled=CK.c<+b.dataset.p);const n=shopN(),bd=$('ckbadge');bd.hidden=!n;bd.textContent=n}
+// how many things in the shop you can buy right now (for the badge on the shop button)
+const shopN=()=>Object.keys(UPG).filter(k=>UPG[k][5]<=CK.g&&upc(k)<=CK.c).length+Object.keys(DECO).filter(k=>!CK.unl[k]&&DECO[k][2]<=CK.g&&DECO[k][1]<=CK.c).length+BGS.filter((b,i)=>!CK.bgs[i]&&!b.a&&(b.g||0)<=CK.g&&b.p<=CK.c).length;
+function shopOpen(on){$('cks').classList.toggle('open',on);$('ckshop').setAttribute('aria-expanded',on);$('ckshop').hidden=on;if(on){renderCk();$('cks').scrollTop=0}}
+$('ckshop').onclick=()=>shopOpen(true);$('cks-x').onclick=()=>shopOpen(false);
 $('cks-b').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,k=b.dataset.k,p=+b.dataset.p;
  if(a==='tab'){ckTab=+b.dataset.v;return renderCk()}
  if(a==='up'&&UPG[k][5]>CK.g||a==='dc'&&DECO[k][2]>CK.g||a==='bg'&&(BGS[k].g||0)>CK.g)return;
