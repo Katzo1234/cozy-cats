@@ -58,12 +58,18 @@ Open `index.html` in a browser (offline copy and install only work when hosted).
 - **New panels:** `renderRooms`, `renderMk` (create), `renderSh` and `dec2`/`enc` (share codes), `photoMode` and `snap`. `back` holds a function that reopens the panel a sub-panel came from.
 - **Photo colors:** `openPhoto`, `autoColor`, `kmeans`, `sample`.
 - **App:** service worker registration and the update banner are at the end of the script.
-- **Saving:** `save()` and `load()` use localStorage keys `ccg1` (main), `ccg1r` (recordings), `ccg1c` (custom colors).
+- **Saving:** `save()` and `load()` use localStorage keys `ccg1` (main), `ccg1r` (recordings), `ccg1c` (custom colors). `noSave` stops saving right before a reload after loading a save.
+- **Moving a save:** settings has a save tab. `saveCode` makes a `CATSAVE1:` code (base64 of main + colors), `saveFile` downloads JSON including recordings, `importSave` loads either one and reloads.
+- **Stray cats:** new players start with one cat (`cfg.n` 1). `strayTick` sends a stray every 150 to 280 seconds while there are fewer than 5 cats. Tapping it (`strayFeed`) feeds it once per visit, and trust 3 runs `adopt()`. Saved in `cfg.stray` (color, name, trust).
+- **Friendship behavior:** level 0 cats are shy (they sometimes run off when petted, wait before treats and stay near the edges). Higher levels meow more, nap longer, eat more, purr (`purr()`) and come to say hi where you last pointed (`ptr`). `renderFr` is the friendships panel; `FLDO` explains each level.
+- **Clicker goals:** `GOALS` (text, progress, target, fish reward) are done in order (`CK.g`). Upgrades (`UPG[k][5]`), decor (`DECO[k][2]`) and backgrounds (`BGS[i].g`) unlock after a goal. Taps: `tapVal` = paw power × golden bells × friendship × purr streak (`CK.combo`, up to 2×) + catnip share of the per-second rate. Old saves catch up on goals silently.
+- **Music:** `SONGN` lists songs. `MELS` holds the carols (6 deck the halls, 7 we wish you a merry christmas, 8 silent night) played by `schedM`; song 9 lofi nap is in `schedY`. In the Christmas room the carols take turns (`XMS`).
 
 ## Known limits and ideas
 - Saved data belongs to the page address, so a new host starts fresh.
 - Recording needs microphone permission, which some embedded views block (including the claude.ai preview).
 - The photo guess works best with the cat filling the middle of the picture. Tapping the photo always fixes it.
-- Clicker prices and rewards are first guesses and may need tuning.
+- Clicker prices and goals were rebalanced so taps matter more; they may still need tuning.
+- Real accounts (sign-in, cloud saves) would need a backend such as Firebase. For now the save code/file moves progress between devices.
 - An online gallery of everyone's shared colors would need a small server; share links work without one.
-- Ideas not built yet: clicker balancing, app store versions (PWABuilder can wrap the hosted app for Google Play, the Microsoft Store and the App Store, and those versions still update themselves because they load the hosted site).
+- Ideas not built yet: app store versions (PWABuilder can wrap the hosted app for Google Play, the Microsoft Store and the App Store, and those versions still update themselves because they load the hosted site).
