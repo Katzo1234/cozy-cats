@@ -172,7 +172,7 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 <input type="file" id="up" accept="audio/*" hidden><input type="file" id="ph" accept="image/*" hidden>
 </div>
 <script>
-const APP_VERSION='2026.12.08-2041';
+const APP_VERSION='2026.12.08-2058';
 const cv=document.getElementById('c'),W=192,H=matchMedia('(pointer:coarse),(max-width:800px)').matches?140:108,FY=H-4,RO=(H-108)>>1;cv.height=H;let ctx=cv.getContext('2d');
 const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
 let night=false,lamp=true,T=0,sway=0;
