@@ -3,7 +3,7 @@
 // so publishing a new index.html updates everyone on their next visit.
 // release.sh changes VERSION for every release. That makes open copies of the game
 // notice the update and show the "new version" banner.
-const VERSION = '2026.12.08-2129';
+const VERSION = '2026.12.08-2130';
 const CACHE = 'cat-game-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
