@@ -65,8 +65,8 @@ svg.i{width:22px;height:22px;flex:none;shape-rendering:crispEdges}
 .pick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .pick button{display:flex;align-items:center;gap:6px}
 /* in-room ui */
-#tbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);z-index:4;display:flex;gap:6px;padding:6px;background:var(--panel);border:2px solid var(--ink)}
-#tbar button.off svg{opacity:.4}#tbar button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:66px;padding:5px 8px;font-size:13px}
+#tbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px);z-index:4}#tbar button{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center}
+
 #tag{position:fixed;display:none;transform:translate(-50%,-100%);z-index:3;pointer-events:none;font-size:16px;background:rgba(20,15,28,.85);color:var(--ink);padding:0 6px;white-space:nowrap}
 #clock{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:4;font-size:34px;font-family:'VT323',ui-monospace,monospace;background:var(--chip);border:2px solid var(--ink);padding:2px 14px;display:none}
 #hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);z-index:4;display:none;font-family:'VT323',ui-monospace,monospace;font-size:30px;background:var(--chip);border:2px solid var(--ink);padding:0 12px}
@@ -112,7 +112,7 @@ html{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}html::-webkit-scroll
 body,body.editing{display:block;overflow:visible;height:100vh;height:100dvh;padding:0}
 #c{width:calc(100vh*192/140);width:calc(100dvh*192/140);height:100vh;height:100dvh;margin:0 auto;touch-action:pan-x}
 body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)}
-#tbar{left:6px;right:6px;transform:none;gap:4px;padding:4px}#tbar button{min-width:0;flex:1;font-size:11px;padding:5px 1px}
+
 .deskonly{display:none!important}.mobonly{display:revert}
 #hud{top:calc(env(safe-area-inset-top,0px) + 52px)}
 #clock{font-size:26px;left:calc(env(safe-area-inset-left,0px) + 8px);transform:none}
@@ -124,15 +124,7 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 <body class="title">
 <canvas id="c" width="192" height="108" aria-label="A cozy pixel room with cats. Tap cats and objects to interact."></canvas>
 <div id="clock"></div><div id="hud"></div><div id="tag"></div>
-<nav id="tbar" class="hid" aria-label="game controls">
- <button id="t-menu" aria-label="menu"><svg class="i" data-ic="menu"></svg>menu</button>
- <button id="t-cats"><svg class="i" data-ic="cat"></svg>cats</button>
- <button id="t-room"><svg class="i" data-ic="house"></svg>rooms</button>
- <button id="t-dec"><svg class="i" data-ic="sofa"></svg>decorate</button>
- <button id="t-mk"><svg class="i" data-ic="brush"></svg>create</button>
- <button id="t-mus"><svg class="i" data-ic="note"></svg>music</button>
- <button id="t-fs" class="deskonly" aria-label="full screen"><svg class="i" data-ic="fs"></svg><span id="t-fs-l">full screen</span></button>
-</nav>
+<nav id="tbar" class="hid" aria-label="game controls"><button id="t-menu" aria-label="menu"><svg class="i" data-ic="menu"></svg></button></nav>
 <div id="ckv" class="hid"><div id="ckst">
  <div id="cktop"><button id="ck-mus" aria-label="music"><svg class="i" data-ic="note"></svg></button><button id="ck-menu" aria-label="menu"><svg class="i" data-ic="menu"></svg></button></div>
  <div id="ckn"><svg class="i" data-ic="fish"></svg><span id="ckn-v">0</span></div><div id="ckr"></div><div id="ckcombo" hidden></div><div id="ckboost" hidden></div><div id="ckgoal"></div>
@@ -153,6 +145,7 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
  <button id="m-cats"><svg class="i" data-ic="cat"></svg>my cats</button>
  <button id="m-room"><svg class="i" data-ic="house"></svg>rooms</button>
  <button id="m-mk"><svg class="i" data-ic="brush"></svg>create</button>
+ <button id="m-mus"><svg class="i" data-ic="note"></svg>music</button>
  <button id="m-ach"><svg class="i" data-ic="trophy"></svg>achievements</button>
  <button id="st2"><svg class="i" data-ic="gear"></svg>settings</button>
  <button id="m-help"><svg class="i" data-ic="help"></svg>how to play</button>
@@ -804,7 +797,7 @@ function bigHat(c,hy,ey){const h=c.h;if(!h)return;const m=PAL[c.k||0],md=mix(m,'
   for(let y=T0-5;y<=T0-3;y++)row(23,41,y,y===T0-5?ml:m);row(30,34,T0-6,G);row(30,34,T0-2,G);P(30,T0-5,G);P(30,T0-4,G);P(30,T0-3,G);P(34,T0-5,G);P(34,T0-4,G);P(34,T0-3,G);break}}
  if(out)M.forEach(([x,y])=>{[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{if(!M.has((x+dx)+','+(y+dy)))R(x+dx,y+dy,1,1,'#1a1218')})});
  M.forEach(([x,y,col])=>R(x,y,1,1,col))}
-function setFS(on){document.body.classList.toggle('fs',on);const d=document.documentElement;if(on){if(d.requestFullscreen)d.requestFullscreen().catch(()=>toast('browser full screen is blocked here, so I filled the window instead'))}else if(document.fullscreenElement)document.exitFullscreen();$('t-fs-l').textContent=on?'exit full':'full screen';$('fsb').textContent=on?'exit full screen':'full screen'}
+function setFS(on){document.body.classList.toggle('fs',on);const d=document.documentElement;if(on){if(d.requestFullscreen)d.requestFullscreen().catch(()=>toast('browser full screen is blocked here, so I filled the window instead'))}else if(document.fullscreenElement)document.exitFullscreen();$('fsb').textContent=on?'exit full screen':'full screen'}
 function outl(){const d1=(b,c)=>{for(let i=0;i<=b[2];i+=2){R(b[0]+i,b[1],1,1,c);R(b[0]+i,b[1]+b[3],1,1,c)}for(let j=0;j<=b[3];j+=2){R(b[0],b[1]+j,1,1,c);R(b[0]+b[2],b[1]+j,1,1,c)}};HITS[cfg.room].forEach(o=>{const d=OFF[cfg.room][o.o];if(!d[2])d1([o.x+d[0],o.y+d[1],o.w,o.h],'#fff')});items2.forEach((t,k)=>d1(ib(t),k===sel?'#ffd166':'#fff'));tb()}
 function editDown(e,x,y){eo=null;sel=-1;selR=-1;for(let k=items2.length-1;k>=0;k--){const t=items2[k],b=ib(t);if(x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]){eo={k:'i',i:k,dx:x-t.x,dy:y-t.y};sel=k;selR=-1;cv.setPointerCapture(e.pointerId);return}}
  for(const o of HITS[cfg.room]){const d=OFF[cfg.room][o.o];if(!d[2]&&x>=o.x+d[0]&&x<=o.x+o.w+d[0]&&y>=o.y+d[1]&&y<=o.y+o.h+d[1]){eo={k:'r',i:o.o,dx:x-d[0],dy:y-d[1]};sel=-1;selR=o.o;cv.setPointerCapture(e.pointerId);return}}}
@@ -883,12 +876,11 @@ function closePanel(){const p=panel;if(!p&&mode==='pause')return setMode(base);i
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closePanel);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mp').classList.contains('hid'))return $('mp').classList.add('hid');if(panel)return closePanel();if(mode==='play'){if(photo)photoMode(false);else if(edit)setEdit(false);else setMode('pause')}else if(mode==='clicker')setMode('pause');else if(mode==='pause')setMode(base)});
 /* toolbar and menu */
-function syncMu(){$('t-mus').classList.toggle('off',!music);$('t-mus').setAttribute('aria-label',music?'music (on)':'music (off)')}
+function syncMu(){}
 function openMp(){$('sg').value=music?String(song):'off';$('mp').classList.remove('hid')}
 $('sg').insertAdjacentHTML('beforeend',SONGN.map((n,i)=>`<option value="${i}">${n}</option>`).join(''));$('sg').onchange=()=>{const v=$('sg').value;if(v==='off')setMusic(false);else{song=+v;sx=sy=0;setMusic(true)}};$('mc').onclick=()=>$('mp').classList.add('hid');
-$('t-menu').onclick=()=>setMode('pause');$('t-room').onclick=$('m-room').onclick=()=>openRooms();$('t-mk').onclick=$('m-mk').onclick=()=>openMk();$('m-ach').onclick=()=>openAch();$('t-cats').onclick=()=>{ctab=0;openCats()};$('t-dec').onclick=()=>setEdit(true);
-$('t-mus').onclick=()=>$('mp').classList.contains('hid')?openMp():$('mp').classList.add('hid');
-$('t-fs').onclick=$('fsb').onclick=()=>setFS(!document.body.classList.contains('fs'));
+$('t-menu').onclick=()=>setMode('pause');$('m-room').onclick=()=>openRooms();$('m-mk').onclick=()=>openMk();$('m-ach').onclick=()=>openAch();$('m-mus').onclick=()=>openMp();
+$('fsb').onclick=()=>setFS(!document.body.classList.contains('fs'));
 $('res').onclick=()=>setMode(base);$('m-cats').onclick=()=>{ctab=0;openCats()};
 $('st1').onclick=$('st2').onclick=()=>{openPanel('set');renderSet()};$('m-help').onclick=()=>showHelp();$('quit').onclick=()=>setMode('title');
 function showHelp(){const t=mob.matches?'tap':'click',L=[['♥',`${t} a cat to pet it`],['↕','drag a cat to pick it up. drop it on a cat tower and it will nap there'],['•',`${t} the floor to drop a treat`],['✦',[`${t} the lamp, window, radio, plant, fishbowl or yarn ball`,`${t} the tree, the window and the record player`,`${t} the bird feeder, wind chime, plants, tea and window`,`${t} the fireplace, bookshelf, globe, armchair and window`,`${t} the jack-o-lanterns, cauldron, candles, spider and the ghost`,`${t} the wood stove, kettle, mittens, cocoa and snow globe`][cfg.room]],['\u2661','the more you pet and feed a cat, the better friends you become. shy cats open up as you get to know them'],['\u2302','stray cats visit sometimes. feed one on three visits and it moves in'],['⌂','rooms lets you pick a room, the weather and the clock'],['\u270e','create has decorating, cat colors, sharing and photo mode'],['☺','my cats has names, colors, hats, friendships and meows']];
@@ -896,7 +888,7 @@ function showHelp(){const t=mob.matches?'tap':'click',L=[['♥',`${t} a cat to p
  $('helpl').innerHTML=L.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('');openPanel('help')}
 /* settings */
 let stab=0;
-function renderSet(){$('setbody').innerHTML=`<div class="sec"><h3>volume</h3>${[['mu','music'],['sx','sound effects'],['me','meows']].map(([k,n])=>`<label class="vol"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${Math.round(cfg.vol[k]*100)}" aria-label="${n} volume"><b>${Math.round(cfg.vol[k]*100)}</b></label>`).join('')}<p class="note">turn the music on or off and pick a song with the ♪ button.</p></div><div id="acct" style="width:100%">${acctSec()}</div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div><p class="note">version ${APP_VERSION}</p>`}
+function renderSet(){$('setbody').innerHTML=`<div class="sec"><h3>volume</h3>${[['mu','music'],['sx','sound effects'],['me','meows']].map(([k,n])=>`<label class="vol"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${Math.round(cfg.vol[k]*100)}" aria-label="${n} volume"><b>${Math.round(cfg.vol[k]*100)}</b></label>`).join('')}<p class="note">turn the music on or off and pick a song with music in the menu.</p></div><div id="acct" style="width:100%">${acctSec()}</div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div><p class="note">version ${APP_VERSION}</p>`}
 $('setbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
  if(a==='gin')return gIn();else if(a==='gout')return gOut();else if(a==='gsv')return cloudPut(true).then(()=>{if(!CL.err)toast('saved to your account')});else if(a==='gask')return openCl();
  else if(a==='gdel'){if(!CL.user)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='tap again to delete it';return}const u=CL.user;CL.ready=false;return fb.del(u.uid).then(()=>{localStorage.removeItem('ccg1s');return fb.signOut()}).then(()=>toast('your account save is deleted and you are signed out. your cats are still on this device'),()=>{CL.ready=true;toast('could not delete it right now. try again later')})}
