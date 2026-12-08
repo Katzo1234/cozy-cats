@@ -102,7 +102,7 @@ body.clicker #c,body.clicker #tag{display:none}
 .hearts{display:flex;gap:4px;align-items:center;font-size:15px}.hearts span{color:#5a4a6a;font-size:22px;line-height:1}.hearts .on{color:#ff6f91}.hearts b{font-weight:500;margin-left:6px}
 .bar{height:10px;border:2px solid var(--ink);background:#2a2038;width:100%}.bar i{display:block;height:100%;background:#ff6f91}
 .relr{display:grid;grid-template-columns:minmax(60px,90px) 1fr minmax(70px,96px);gap:8px;align-items:center;font-size:14px;margin:6px 0}.relr small{opacity:.8}.hh{color:#ff6f91;font-size:12px;min-height:14px}
-#achbody .it,#shbody .sec,#frbody .frc,#frbody .frl,#frbody .relr2{width:100%}.it.ach{align-items:flex-start;padding:10px 12px}.ach b{font-size:19px}.it.ach small{display:block;font-size:15px;opacity:.95;margin-top:3px;line-height:1.3}.ach.done{border-color:var(--gold);background:rgba(255,209,102,.08)}.ach .bar{height:12px;width:100%}.ach .rw{display:block;color:var(--gold);opacity:1}.ach .own{font-size:15px;white-space:nowrap}.clc{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px}.clc b{font-size:19px;font-weight:500}.clc small{font-size:14px;opacity:.9}.ah{width:100%;margin:8px 0 0;font-size:17px;font-weight:500;color:var(--gold);border-bottom:2px solid rgba(246,231,212,.25);padding-bottom:3px}.frc{display:flex;gap:12px;align-items:flex-start;border:2px solid rgba(246,231,212,.3);padding:10px 12px}.frc .pv{width:56px;height:56px;flex:none}.frc>div>b{font-size:19px;font-weight:500}.frc small,.frl small{display:block;font-size:15px;opacity:.9;margin-top:4px;line-height:1.3}.frl{padding:4px 2px}.frl b{font-weight:500;color:var(--gold)}.relr2{grid-template-columns:1.6fr 1fr auto}#ckgoal{margin-top:6px;font-size:14px;text-align:center;max-width:300px;width:90%;background:rgba(0,0,0,.22);padding:5px 8px;border:2px solid rgba(246,231,212,.3)}#ckgoal span{display:block}#ckgoal small{opacity:.85}#ckgoal .bar{margin:4px 0 2px}#ckcombo{color:#ff9fc0;font-size:14px}
+#achbody .it,#shbody .sec,#frbody .frc,#frbody .frl,#frbody .relr2{width:100%}.it.ach{align-items:flex-start;padding:10px 12px}.ach b{font-size:19px}.it.ach small{display:block;font-size:15px;opacity:.95;margin-top:3px;line-height:1.3}.ach.done{border-color:var(--gold);background:rgba(255,209,102,.08)}.ach .bar{height:12px;width:100%}.ach .rw{display:block;color:var(--gold);opacity:1}.ach .own{font-size:15px;white-space:nowrap}.vol{display:grid;grid-template-columns:120px 1fr 36px;align-items:center;gap:10px;width:100%;margin:6px 0}.vol input{width:100%;accent-color:var(--gold)}.vol b{font-weight:500;text-align:right}.clc{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px}.clc b{font-size:19px;font-weight:500}.clc small{font-size:14px;opacity:.9}.ah{width:100%;margin:8px 0 0;font-size:17px;font-weight:500;color:var(--gold);border-bottom:2px solid rgba(246,231,212,.25);padding-bottom:3px}.frc{display:flex;gap:12px;align-items:flex-start;border:2px solid rgba(246,231,212,.3);padding:10px 12px}.frc .pv{width:56px;height:56px;flex:none}.frc>div>b{font-size:19px;font-weight:500}.frc small,.frl small{display:block;font-size:15px;opacity:.9;margin-top:4px;line-height:1.3}.frl{padding:4px 2px}.frl b{font-weight:500;color:var(--gold)}.relr2{grid-template-columns:1.6fr 1fr auto}#ckgoal{margin-top:6px;font-size:14px;text-align:center;max-width:300px;width:90%;background:rgba(0,0,0,.22);padding:5px 8px;border:2px solid rgba(246,231,212,.3)}#ckgoal span{display:block}#ckgoal small{opacity:.85}#ckgoal .bar{margin:4px 0 2px}#ckcombo{color:#ff9fc0;font-size:14px}
 #pm{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);z-index:4;display:flex;gap:8px;padding:8px;background:var(--panel);border:2px solid var(--ink);align-items:center}#pm #snap{font-size:20px;padding:6px 18px;display:flex;gap:8px;align-items:center}
 body.photo #clock,body.photo #tag{display:none!important}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}#flash.go{animation:fl .5s ease-out}@keyframes fl{from{opacity:.9}to{opacity:0}}
@@ -151,9 +151,7 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 <div id="pause" class="scr hid"><div class="hd"><span class="sp"></span><h2>menu</h2><button class="x" data-close aria-label="close">&times;</button></div><div class="menu">
  <button id="res" class="pri"><svg class="i" data-ic="play"></svg><span id="res-l">back to the room</span></button>
  <button id="m-cats"><svg class="i" data-ic="cat"></svg>my cats</button>
- <button id="m-fr"><svg class="i" data-ic="heart"></svg>friendships</button>
  <button id="m-room"><svg class="i" data-ic="house"></svg>rooms</button>
- <button id="dec"><svg class="i" data-ic="sofa"></svg>decorate</button>
  <button id="m-mk"><svg class="i" data-ic="brush"></svg>create</button>
  <button id="m-ach"><svg class="i" data-ic="trophy"></svg>achievements</button>
  <button id="st2"><svg class="i" data-ic="gear"></svg>settings</button>
@@ -168,11 +166,10 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 <div id="mk" class="scr hid"><div class="hd"><span class="sp"></span><h2>create</h2><button class="x" data-close aria-label="close">&times;</button></div><div id="mkb" class="menu"></div></div>
 <div id="sh" class="scr hid"><div class="hd"><span class="sp"></span><h2>share colors</h2><button class="x" data-close aria-label="close">&times;</button></div><div id="shbody" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:center"></div></div>
 <div id="ach" class="scr hid"><div class="hd"><span class="sp"></span><h2>achievements</h2><button class="x" data-close aria-label="close">&times;</button></div><div id="achbody" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:center"></div></div>
-<div id="fr" class="scr hid"><div class="hd"><span class="sp"></span><h2>friendships</h2><button class="x" data-close aria-label="close">&times;</button></div><div id="frbody" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:center"></div></div>
 <div id="cl" class="scr hid"><div class="hd"><span class="sp"></span><h2>which save?</h2><button class="x" data-close aria-label="close">&times;</button></div><div id="clbody" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:stretch;max-width:460px"></div></div>
 <div id="pmr" class="scr hid"><div class="hd"><span class="sp"></span><h2>nice photo!</h2><button class="x" data-close aria-label="close">&times;</button></div><img id="pmi" alt="your photo" style="max-width:100%;max-height:52vh;border:2px solid var(--ink)"><div class="row"><button id="pms" class="pri">save</button><button id="pmsh">share</button><button data-close>take another</button></div></div>
 <div id="help" class="scr hid"><div class="hd"><span class="sp"></span><h2>how to play</h2><button class="x" data-close aria-label="close">&times;</button></div><ul class="help" id="helpl"></ul><button class="pri" data-close style="font-size:20px;padding:6px 26px">got it</button></div>
-<input type="file" id="up" accept="audio/*" hidden><input type="file" id="ph" accept="image/*" hidden><input type="file" id="svf" accept=".json,application/json,text/plain" hidden>
+<input type="file" id="up" accept="audio/*" hidden><input type="file" id="ph" accept="image/*" hidden>
 </div>
 <script>
 const APP_VERSION='2026.12.08-2041';
@@ -181,29 +178,32 @@ const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w
 let night=false,lamp=true,T=0,sway=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 /* ---------- audio ---------- */
-let ac,master,music=false,step=0,nextT=0,timer;
+let ac,master,musG,sfxG,meG,tOut,music=false,step=0,nextT=0,timer;
 const mf=m=>440*Math.pow(2,(m-69)/12);
-function tone(f,t,d,v,type='triangle'){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function tone(f,t,d,v,type='triangle'){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(tOut||master);o.start(t);o.stop(t+d+.05)}
 const chords=[[48,52,55,59],[45,52,55,60],[41,48,52,57],[43,50,55,59]],pent=[72,74,76,79,81,84];
-function sched(){if(song===1&&cfg.room===1&&sx>=128)nextXmas();if(song===1)return schedX();if(MELS[song])return schedM();if(song>1)return schedY();while(nextT<ac.currentTime+.3){const ch=chords[Math.floor(step/8)%4],i=step%8;
+function sched(){tOut=musG;try{schedIn()}finally{tOut=sfxG}}
+function schedIn(){if(song===1&&cfg.room===1&&sx>=128)nextXmas();if(song===1)return schedX();if(MELS[song])return schedM();if(song>1)return schedY();while(nextT<ac.currentTime+.3){const ch=chords[Math.floor(step/8)%4],i=step%8;
  tone(mf(ch[[0,1,2,3,2,1,2,3][i]]+12),nextT,1.2,.09);
  if(i===0)tone(mf(ch[0]-12),nextT,2.6,.12,'sine');
  if(i%2===0&&Math.random()<.5)tone(mf(pent[Math.floor(Math.random()*6)]),nextT,1.8,.06,'sine');
  nextT+=.6;step++}}
 function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5;
- const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;master.connect(lp);lp.connect(ac.destination)}
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;master.connect(lp);lp.connect(ac.destination);
+ musG=ac.createGain();sfxG=ac.createGain();meG=ac.createGain();musG.connect(master);sfxG.connect(master);meG.connect(ac.destination);tOut=sfxG;applyVol()}
+function applyVol(){if(!musG)return;const g=k=>Math.max(0,Math.min(1,cfg.vol[k]))*1.25;musG.gain.value=g('mu');sfxG.gain.value=g('sx');meG.gain.value=g('me')}
 function setMusic(on){initAudio();if(ac.state==='suspended')ac.resume();music=on;clearInterval(timer);
  if(on){nextT=ac.currentTime+.1;timer=setInterval(sched,100)}
  syncMu()}
 function sfx(kind,a){if(!ac)return;const t=ac.currentTime;
- if(kind==='meow'&&a>0)return meow(a);if(kind==='meow'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(880,t+.12);o.frequency.linearRampToValueAtTime(560,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.05);g.gain.linearRampToValueAtTime(0,t+.38);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.4)}
+ if(kind==='meow'&&a>0)return meow(a);if(kind==='meow'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(880,t+.12);o.frequency.linearRampToValueAtTime(560,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.05);g.gain.linearRampToValueAtTime(0,t+.38);o.connect(g);g.connect(meG);o.start(t);o.stop(t+.4)}
  else if(kind==='pop')tone(rnd(700,1100),t,.15,.12,'sine');
  else if(kind==='chime'){[84,88,91].forEach((m,i)=>tone(mf(m),t+i*.08,.6,.08,'sine'))}
  else if(kind==='click')tone(300,t,.1,.1,'square')}
 /* ---------- world ---------- */
 const COLORS=[{n:'orange tabby',b:'#e8964a',d:'#b8631f',w:'#f6d2a2',pt:1},{n:'grey tabby',b:'#9aa3b5',d:'#646e86',w:'#dde1ea',pt:1},{n:'black & white',b:'#2b2b3a',d:'#1b1b28',w:'#f4f4f4',pt:4},{n:'cream',b:'#f1dfc0',d:'#d3b88a',w:'#fff8ea',pt:1},{n:'brown tabby',b:'#8a5a3b',d:'#4f2f1c',w:'#d9b48f',pt:1},{n:'white',b:'#f5f5f5',d:'#cfcfd8',w:'#ffffff',pt:0,e:'#6ab7ff'},{n:'black',b:'#2a2a33',d:'#15151b',w:'#3b3b47',pt:0,e:'#f2c94c'},{n:'chocolate',b:'#6b4430',d:'#4a2d1e',w:'#8d6a52',pt:0},{n:'ginger',b:'#d9742a',d:'#a8481a',w:'#f5c28a',pt:1},{n:'calico',b:'#f5f0e6',d:'#e08a3c',d2:'#2a2a33',w:'#ffffff',pt:5,sw:'#e8a25a'},{n:'siamese',b:'#efe0c4',d:'#6b4a3a',w:'#fff6e4',pt:6,e:'#6ab7ff',sw:'#e9d8b8'},{n:'blue grey',b:'#7d8aa3',d:'#5d6a85',w:'#a9b4c8',pt:0},{n:'tortoiseshell',b:'#3a2a24',d:'#d9742a',d2:'#8a4a1f',w:'#5a4038',pt:5,sw:'#8a4a1f'},{n:'silver tabby',b:'#c8ccd6',d:'#8a90a0',w:'#eef0f5',pt:1},{n:'tabby & white',b:'#94704c',d:'#3f2b1d',d2:'#1d1612',w:'#f4f2ee',pt:7,e:'#a8c47a',sw:'#94704c'}];const NB=COLORS.length;
 const HATS=['none','party hat','top hat','scarf','bow','crown','santa hat','sunglasses','flower','bandana','beanie','flower crown','halo','witch hat'],DEF=['Mango','Smoke','Tux','Biscuit','Pepper'];
-const cfg={same:true,meow:0,freq:2,room:0,wx:0,bonds:{},stray:null,n:1,cats:[{c:0,h:0},{c:1,h:0},{c:2,h:0},{c:3,h:0},{c:4,h:0}]};
+const cfg={vol:{mu:.8,sx:.8,me:.8},same:true,meow:0,freq:2,room:0,wx:0,bonds:{},stray:null,n:1,cats:[{c:0,h:0},{c:1,h:0},{c:2,h:0},{c:3,h:0},{c:4,h:0}]};
 let cats=[];function buildCats(){if(typeof ids==='function')ids();const o=cats;cats=cfg.cats.slice(0,cfg.n).map((s,i)=>({...COLORS[s.c],name:s.name||DEF[i],m:s.m|0,h:s.h,k:s.k,x:o[i]?o[i].x:50+i*30,y:o[i]?o[i].y:88+(i%3)*6,f:1,s:'sit',t:rnd(1,4),sp:14,fr:0,hop:0,tx:0,ty:0,cb:null,bl:0}))}buildCats();
 const yarn={x:96,y:96,vx:0,vy:0,r:0};let treats=[],parts=[];
 const hits=[{k:'radio',x:44,y:36,w:20,h:15,o:1},{k:'plant',x:68,y:34,w:16,h:18,o:1},{k:'window',x:128,y:12,w:48,h:42,o:0},{k:'lamp',x:8,y:46,w:20,h:32,o:3},{k:'bowl',x:108,y:52,w:18,h:16,o:2}];
@@ -469,8 +469,8 @@ let tt;function toast(m){const e=document.getElementById('toast');e.textContent=
 function addItem(t,p){if(DECO[t]&&!CK.unl[t])return toast('unlock the '+DECO[t][0]+' in the clicker shop (after goal '+DECO[t][2]+')');if(items2.length>=8){toast('too many things in the room (max 8)');return}items2.push({t,x:p?p.x:W/2+rnd(-24,24),y:p?p.y:rnd(90,FY-4),fill:1});sel=items2.length-1;selR=-1;emCount()}
 function setEdit(on){edit=on;sel=-1;selR=-1;hideCats=false;eo=null;$('em').classList.toggle('hid',!on);document.body.classList.toggle('editing',on);$('hc').textContent='hide cats';$('ob').style.display='none';$('tbar').classList.toggle('hid',on||mode!=='play'||photo);if(on)emCount();else save()}
 function emCount(){$('emn').textContent=items2.length+' of 8 things added'}
-function save(){if(noSave)return;try{localStorage.setItem('ccg1',JSON.stringify({v:2,nb:NB,ck:{c:CK.c,t:CK.t,lv:CK.lv,unl:CK.unl,cat:CK.cat,bg:CK.bg,bgs:CK.bgs,last:CK.last,clicks:CK.clicks,gold:CK.gold,g:CK.g,tb:CK.tb,best:CK.best,mc:CK.mc},cfg:{stray:cfg.stray,seen:cfg.seen,seenCk:cfg.seenCk,xc:cfg.xc,h24:cfg.h24,same:cfg.same,meow:cfg.meow,freq:cfg.freq,room:cfg.room,n:cfg.n,cats:cfg.cats,wx:cfg.wx|0,bonds:cfg.bonds},ach:ACHD,st:ST,off:OFF,items:items2.map(t=>({t:t.t,x:t.x,y:t.y})),clock:clockOn}))}catch(e){}}
-function load(){try{loadRec();loadCust();const d=JSON.parse(localStorage.getItem('ccg1')||'null');if(!d)return;const cl=(v,m)=>Math.max(0,Math.min(m,v|0));if(d.ck){const k=d.ck,lv=k.lv||{pw:k.pw,mo:k.mo,lz:k.lz};CK.c=+k.c||0;CK.t=+k.t||0;Object.keys(UPG).forEach(q=>CK.lv[q]=Math.max(0,lv[q]|0));CK.unl=k.unl&&typeof k.unl==='object'?k.unl:{};CK.cat=cl(k.cat,4);CK.bg=cl(k.bg,BGS.length-1);CK.bgs=Object.assign({0:1},k.bgs);if(!CK.bgs[CK.bg])CK.bg=0;CK.last=+k.last||0;CK.clicks=k.clicks|0;CK.gold=k.gold|0;CK.tb=k.tb|0;CK.best=+k.best||0;CK.mc=Math.max(1,Math.min(2,+k.mc||1));if(k.g==null){while(CK.g<GOALS.length&&GOALS[CK.g][1]()>=GOALS[CK.g][2])CK.g++}else CK.g=cl(k.g,GOALS.length);unlockUI()}if(d.ach&&typeof d.ach==='object')ACH.forEach(a=>{if(d.ach[a[0]])ACHD[a[0]]=1});if(d.st)Object.keys(ST).forEach(k=>ST[k]=Math.max(0,+d.st[k]||0));if(d.cfg){cfg.room=cl(d.cfg.room,5);if(!inSeason(cfg.room))cfg.room=0;cfg.wx=cl(d.cfg.wx,4);if(d.cfg.bonds&&typeof d.cfg.bonds==='object')for(const k in d.cfg.bonds){const v=+d.cfg.bonds[k];if(v>0&&/^[a-z0-9]{1,12}\|[a-z0-9]{1,12}$/.test(k))cfg.bonds[k]=Math.min(100,v)}cfg.seen=!!d.cfg.seen;cfg.seenCk=!!d.cfg.seenCk;cfg.meow=cl(d.cfg.meow,4);cfg.same=d.cfg.same!==false;cfg.h24=!!d.cfg.h24;cfg.xc=!!d.cfg.xc;cfg.freq=d.cfg.freq==null?2:cl(d.cfg.freq,4);cfg.n=Math.max(1,cl(d.cfg.n,5));{const S=d.cfg.stray;cfg.stray=S&&typeof S==='object'?{c:cl(S.c,COLORS.length-1),name:String(S.name||'Stray').slice(0,12),trust:cl(S.trust,2)}:null}(d.cfg.cats||[]).slice(0,5).forEach((c,i)=>Object.assign(cfg.cats[i],{m:cl(c.m==null?d.cfg.meow:c.m,11),c:cl((x=>x>=(d.nb||14)?x+NB-(d.nb||14):x)((c.c>=6&&!d.v)?c.c+8:c.c),COLORS.length-1),h:cl(c.h,13),k:cl(c.k,7),name:String(c.name||'').slice(0,12),id:/^[a-z0-9]{1,12}$/.test(c.id)?c.id:uid(),fr:Math.max(0,Math.min(100,+c.fr||0))}))}ST.rooms|=1<<cfg.room;
+function save(){if(noSave)return;try{localStorage.setItem('ccg1',JSON.stringify({v:2,nb:NB,ck:{c:CK.c,t:CK.t,lv:CK.lv,unl:CK.unl,cat:CK.cat,bg:CK.bg,bgs:CK.bgs,last:CK.last,clicks:CK.clicks,gold:CK.gold,g:CK.g,tb:CK.tb,best:CK.best,mc:CK.mc},cfg:{vol:cfg.vol,stray:cfg.stray,seen:cfg.seen,seenCk:cfg.seenCk,xc:cfg.xc,h24:cfg.h24,same:cfg.same,meow:cfg.meow,freq:cfg.freq,room:cfg.room,n:cfg.n,cats:cfg.cats,wx:cfg.wx|0,bonds:cfg.bonds},ach:ACHD,st:ST,off:OFF,items:items2.map(t=>({t:t.t,x:t.x,y:t.y})),clock:clockOn}))}catch(e){}}
+function load(){try{loadRec();loadCust();const d=JSON.parse(localStorage.getItem('ccg1')||'null');if(!d)return;const cl=(v,m)=>Math.max(0,Math.min(m,v|0));if(d.ck){const k=d.ck,lv=k.lv||{pw:k.pw,mo:k.mo,lz:k.lz};CK.c=+k.c||0;CK.t=+k.t||0;Object.keys(UPG).forEach(q=>CK.lv[q]=Math.max(0,lv[q]|0));CK.unl=k.unl&&typeof k.unl==='object'?k.unl:{};CK.cat=cl(k.cat,4);CK.bg=cl(k.bg,BGS.length-1);CK.bgs=Object.assign({0:1},k.bgs);if(!CK.bgs[CK.bg])CK.bg=0;CK.last=+k.last||0;CK.clicks=k.clicks|0;CK.gold=k.gold|0;CK.tb=k.tb|0;CK.best=+k.best||0;CK.mc=Math.max(1,Math.min(2,+k.mc||1));if(k.g==null){while(CK.g<GOALS.length&&GOALS[CK.g][1]()>=GOALS[CK.g][2])CK.g++}else CK.g=cl(k.g,GOALS.length);unlockUI()}if(d.ach&&typeof d.ach==='object')ACH.forEach(a=>{if(d.ach[a[0]])ACHD[a[0]]=1});if(d.st)Object.keys(ST).forEach(k=>ST[k]=Math.max(0,+d.st[k]||0));if(d.cfg){cfg.room=cl(d.cfg.room,5);if(!inSeason(cfg.room))cfg.room=0;cfg.wx=cl(d.cfg.wx,4);if(d.cfg.bonds&&typeof d.cfg.bonds==='object')for(const k in d.cfg.bonds){const v=+d.cfg.bonds[k];if(v>0&&/^[a-z0-9]{1,12}\|[a-z0-9]{1,12}$/.test(k))cfg.bonds[k]=Math.min(100,v)}cfg.seen=!!d.cfg.seen;cfg.seenCk=!!d.cfg.seenCk;cfg.meow=cl(d.cfg.meow,4);cfg.same=d.cfg.same!==false;cfg.h24=!!d.cfg.h24;cfg.xc=!!d.cfg.xc;cfg.freq=d.cfg.freq==null?2:cl(d.cfg.freq,4);cfg.n=Math.max(1,cl(d.cfg.n,5));if(d.cfg.vol)['mu','sx','me'].forEach(k=>{const v=+d.cfg.vol[k];if(v>=0&&v<=1)cfg.vol[k]=v});{const S=d.cfg.stray;cfg.stray=S&&typeof S==='object'?{c:cl(S.c,COLORS.length-1),name:String(S.name||'Stray').slice(0,12),trust:cl(S.trust,2)}:null}(d.cfg.cats||[]).slice(0,5).forEach((c,i)=>Object.assign(cfg.cats[i],{m:cl(c.m==null?d.cfg.meow:c.m,11),c:cl((x=>x>=(d.nb||14)?x+NB-(d.nb||14):x)((c.c>=6&&!d.v)?c.c+8:c.c),COLORS.length-1),h:cl(c.h,13),k:cl(c.k,7),name:String(c.name||'').slice(0,12),id:/^[a-z0-9]{1,12}$/.test(c.id)?c.id:uid(),fr:Math.max(0,Math.min(100,+c.fr||0))}))}ST.rooms|=1<<cfg.room;
  song=ROOMSONG[cfg.room];(d.off||[]).forEach((r,i)=>(r||[]).forEach((o,j)=>{if(OFF[i]&&OFF[i][j])OFF[i][j]=[+o[0]||0,+o[1]||0,o[2]?1:0]}));
  (d.items||[]).slice(0,8).forEach(t=>{if(['tower','food','water','bed','plant','scratch','sofa'].includes(t.t))items2.push({t:t.t,x:+t.x||96,y:+t.y||95,fill:1})});
  cfg.cats.forEach(c=>{if(c.m>=5+REC.length)c.m=0});clockOn=d.clock!==false;buildCats()}catch(e){}}
@@ -479,17 +479,17 @@ const VOX=[0,{type:'sawtooth',f:[[0,420],[.18,640],[.65,480]],fl:[[0,800],[.2,22
 function voice(s){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=s.type;s.f.forEach((p,i)=>o.frequency[i?'linearRampToValueAtTime':'setValueAtTime'](p[1],t+p[0]));
  let n=o;if(s.fl){const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=s.q;s.fl.forEach((p,i)=>f.frequency[i?'linearRampToValueAtTime':'setValueAtTime'](p[1],t+p[0]));o.connect(f);n=f}
  if(s.vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=s.vib;lg.gain.value=s.vd;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+s.dur+.05)}
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(s.vol,t+.06);g.gain.linearRampToValueAtTime(s.vol*.7,t+s.dur*.6);g.gain.linearRampToValueAtTime(0,t+s.dur);n.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+s.dur+.05)}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(s.vol,t+.06);g.gain.linearRampToValueAtTime(s.vol*.7,t+s.dur*.6);g.gain.linearRampToValueAtTime(0,t+s.dur);n.connect(g);g.connect(meG);o.start(t);o.stop(t+s.dur+.05)}
 function meow(i){if(!ac)return;if(i>=5)playRec(i-5);else voice(VOX[i])}
 let REC=[],RB={},recing=false,mrec=null;
 const allMeows=()=>MEOWS.concat(REC.map(r=>r.n)),opt2=(l,s)=>l.map((t,j)=>`<option value="${j}"${s===j?' selected':''}>${t}</option>`).join(''),mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join(''),hx=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#888888';
-function playRec(i){const r=REC[i];if(!r||!ac)return;const go=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rnd(.92,1.08);g.gain.value=.9;s.connect(g);g.connect(ac.destination);s.start()};if(RB[i])return go(RB[i]);try{const bin=atob(r.d.split(',')[1]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);ac.decodeAudioData(u.buffer).then(b=>{RB[i]=b;go(b)}).catch(()=>{})}catch(e){}}
+function playRec(i){const r=REC[i];if(!r||!ac)return;const go=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rnd(.92,1.08);g.gain.value=.9;s.connect(g);g.connect(meG);s.start()};if(RB[i])return go(RB[i]);try{const bin=atob(r.d.split(',')[1]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);ac.decodeAudioData(u.buffer).then(b=>{RB[i]=b;go(b)}).catch(()=>{})}catch(e){}}
 function saveRec(){try{localStorage.setItem('ccg1r',JSON.stringify(REC))}catch(e){toast('could not save, storage is full')}}
 function loadRec(){try{REC=JSON.parse(localStorage.getItem('ccg1r')||'[]').filter(r=>r&&typeof r.d==='string').slice(0,6)}catch(e){}}
-function addRec(d){if(REC.length>=6){toast('max 6 recordings');return}REC.push({n:'my meow '+(REC.length+1),d});saveRec();toast('saved! pick it in the cats tab');if(!$('set').classList.contains('hid'))renderSet()}
-function delRec(i){REC.splice(i,1);RB={};const fx=c=>{if(c.m===5+i)c.m=0;else if(c.m>5+i)c.m--};cfg.cats.forEach(fx);COLORS.forEach(c=>{if(c.cust)fx(c)});cats.forEach((c,k)=>c.m=cfg.cats[k].m|0);saveRec();saveCust();renderSet()}
-async function recToggle(){if(recing){mrec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(st),ch=[];mrec=mr;recing=true;renderSet();mr.ondataavailable=e=>ch.push(e.data);
- mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());recing=false;const b=new Blob(ch,{type:mr.mimeType});if(b.size>200000){toast('too long, try again');renderSet();return}const r=new FileReader();r.onload=()=>addRec(r.result);r.readAsDataURL(b)};mr.start();setTimeout(()=>{if(mr.state==='recording')mr.stop()},3000)}catch(e){recing=false;toast('microphone is not available here. try uploading a sound instead.');renderSet()}}
+function addRec(d){if(REC.length>=6){toast('max 6 recordings');return}REC.push({n:'my meow '+(REC.length+1),d});saveRec();toast('saved! pick it in the cats tab');rrM()}
+function delRec(i){REC.splice(i,1);RB={};const fx=c=>{if(c.m===5+i)c.m=0;else if(c.m>5+i)c.m--};cfg.cats.forEach(fx);COLORS.forEach(c=>{if(c.cust)fx(c)});cats.forEach((c,k)=>c.m=cfg.cats[k].m|0);saveRec();saveCust();rrM()}
+async function recToggle(){if(recing){mrec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(st),ch=[];mrec=mr;recing=true;rrM();mr.ondataavailable=e=>ch.push(e.data);
+ mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());recing=false;const b=new Blob(ch,{type:mr.mimeType});if(b.size>200000){toast('too long, try again');rrM();return}const r=new FileReader();r.onload=()=>addRec(r.result);r.readAsDataURL(b)};mr.start();setTimeout(()=>{if(mr.state==='recording')mr.stop()},3000)}catch(e){recing=false;toast('microphone is not available here. try uploading a sound instead.');rrM()}}
 const clockBtns=()=>['off','12 hour','24 hour','christmas countdown'].map((t,i)=>`<button data-a="ck" data-v="${i}" aria-pressed="${(!clockOn?0:cfg.xc?3:cfg.h24?2:1)===i}">${t}</button>`).join('');
 const sndTab=()=>`<div class="sec"><h3>music</h3><div class="row"><button data-a="mu" aria-pressed="${music}">${music?'on':'off'}</button><select id="ss" aria-label="song">${opt2(SONGN,song)}</select></div></div>`;
 const recTab=()=>`<div class="sec"><h3>your meows</h3><div class="row"><button data-a="rec">${recing?'stop':'record'}</button><button data-a="up">upload</button></div>${REC.map((r,i)=>`<div class="row">${esc(r.n)}<button data-a="rp" data-v="${i}">play</button><button data-a="rd" data-v="${i}">delete</button></div>`).join('')}<p class="note">records up to 3 seconds and needs microphone permission. uploads should be short (under 200 KB).</p></div>`;
@@ -544,7 +544,7 @@ function xmas(){const n=new Date(),y=n.getFullYear();if(n.getMonth()===11&&n.get
 function tapAct(x,y){
  if(stray&&Math.abs(x-stray.x)<10&&y>stray.y-16&&y<stray.y+3)return strayFeed();
  const gi=gifts.findIndex(g=>Math.hypot(x-g.x,y-(g.y-3))<7);if(gi>=0){const g=gifts[gi],k=cats.findIndex(c=>c.name===g.c),n=30+flv(Math.max(0,k))*15;gifts.splice(gi,1);CK.c+=n;CK.t+=n;ST.gifts++;if(k>=0)befriend(k,1);floatTxt(g.x,g.y-10,'+'+n+' fish');burst(g.x,g.y-6,'spark',5);sfx('chime');toast('thank you, '+g.c+'! the '+g.k[0]+' is worth '+n+' clicker fish');return}
- if(cfg.room===4&&Math.hypot(x-ghost.x,y-ghost.y)<8&&!ghost.boo){ghost.boo=2;floatTxt(ghost.x,ghost.y-10,'boo!');if(ac){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(620,t);o.frequency.linearRampToValueAtTime(330,t+.9);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.1);g.gain.linearRampToValueAtTime(0,t+1);o.connect(g);g.connect(master);o.start(t);o.stop(t+1.05)}return}
+ if(cfg.room===4&&Math.hypot(x-ghost.x,y-ghost.y)<8&&!ghost.boo){ghost.boo=2;floatTxt(ghost.x,ghost.y-10,'boo!');if(ac){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(620,t);o.frequency.linearRampToValueAtTime(330,t+.9);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.1);g.gain.linearRampToValueAtTime(0,t+1);o.connect(g);g.connect(sfxG);o.start(t);o.stop(t+1.05)}return}
  if(Math.hypot(x-yarn.x,y-(yarn.y-3))<6){yarn.vx=rnd(-40,40);yarn.vy=rnd(-12,12);sfx('pop');nearest(yarn.x,yarn.y).slice(0,2).forEach(c=>goto(c,yarn.x,yarn.y+1,()=>bat(c)));return}
  const ib2=items2.find(t=>{const b=ib(t);return x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]});if(ib2&&(ib2.t==='food'||ib2.t==='water')){ib2.fill=1;cats.forEach((c,i)=>befriend(i,.3));burst(ib2.x,ib2.y-4,ib2.t==='water'?'bub':'crumb',4);sfx('pop');return}
  const h=HITS[cfg.room].find(o=>{const d=OFF[cfg.room][o.o];return !d[2]&&x>=o.x+d[0]&&x<=o.x+o.w+d[0]&&y>=o.y+d[1]&&y<=o.y+o.h+d[1]});
@@ -605,14 +605,14 @@ function drawGift(g){const x=Math.round(g.x),y=Math.round(g.y),k=g.k[0],c=g.k[1]
  else{R(x-3,y-3,2,3,c);R(x+2,y-3,2,3,c);R(x-1,y-2,2,2,'#e0a830');R(x-2,y,1,2,c);R(x+1,y,1,2,c)}
  if(Math.sin(T*6+x)>.6)R(x+3,y-8,1,1,'#fff')}
 /* ---------- friendships panel ---------- */
-function openFr(sub){openPanel('fr',sub);renderFr()}
+function openFr(sub){ctab=1;openCats(sub)}
 const FLDO=['shy. keeps a little distance, sometimes runs off when you pet them and rarely meows','comes for treats and meows hello more often','naps more, eats more and purrs when you pet them','comes over to say hi and brings you presents','comes to say hi even more often, naps the longest and catches 40% more fish in the clicker'];
 function renderFr(){const N=cfg.cats.slice(0,cfg.n);let h=N.map((q,i)=>{const f=q.fr||0,l=lvOf(FL,f),nx=FL[l+1];return `<div class="frc"><canvas class="pv" data-p="${i}" width="28" height="28"></canvas><div style="flex:1;min-width:0"><b>${esc(q.name||DEF[i])}</b><div class="hearts">${[1,2,3,4].map(k=>`<span class="${k<=l?'on':''}">♥</span>`).join('')}<b>${FL[l][1]}</b></div>${nx?`<div class="bar" style="margin-top:6px"><i style="width:${Math.round((f-FL[l][0])/(nx[0]-FL[l][0])*100)}%"></i></div><small>${Math.floor(f)} of ${nx[0]} to become ${nx[1]}</small>`:'<small>full friendship!</small>'}<small>${FLDO[l]}</small></div></div>`}).join('');
  if(N.length>1){h+='<h3 class="ah">cat friends</h3>';for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const v=cfg.bonds[bk(N[i].id,N[j].id)]||0;h+=`<div class="relr relr2"><span>${esc(N[i].name||DEF[i])} & ${esc(N[j].name||DEF[j])}</span><div class="bar"><i style="width:${Math.round(v)}%"></i></div><small>${BL[lvOf(BL,v)][1]}</small></div>`}}
  if(cfg.stray&&cfg.stray.trust)h+=`<h3 class="ah">stray</h3><p class="note" style="width:100%;font-size:15px;margin:0">${esc(cfg.stray.name)} trusts you ${cfg.stray.trust} of 3. feed them on their next visit.</p>`;
  h+='<h3 class="ah">friendship levels</h3>'+FL.map((l,k)=>`<div class="frl"><b>${'♥'.repeat(k)||'♡'} ${l[1]}</b><small>${FLDO[k]}</small></div>`).join('')+'<p class="note">pet your cats, drop treats, play with the yarn and refill their bowls to grow friendships. cats make friends with each other by hanging out together.</p>';
  $('frbody').innerHTML=h;pvs()}
-function purr(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=48;f.type='lowpass';f.frequency.value=260;l.frequency.value=24;lg.gain.value=.04;l.connect(lg);lg.connect(g.gain);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.15);g.gain.linearRampToValueAtTime(0,t+1.4);o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);l.start(t);o.stop(t+1.5);l.stop(t+1.5)}
+function purr(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=48;f.type='lowpass';f.frequency.value=260;l.frequency.value=24;lg.gain.value=.04;l.connect(lg);lg.connect(g.gain);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.15);g.gain.linearRampToValueAtTime(0,t+1.4);o.connect(f);f.connect(g);g.connect(meG);o.start(t);l.start(t);o.stop(t+1.5);l.stop(t+1.5)}
 let ptr={x:96,y:96,t:-99};
 /* ---------- stray cats: feed one on three visits and it moves in ---------- */
 const STRAYN=['Pearl','Noodle','Clover','Mochi','Olive','Bean','Ziggy','Luna','Socks','Waffles','Juniper','Pickles'];
@@ -674,15 +674,7 @@ function schedM(){const S=MELS[song];while(nextT<ac.currentTime+.3){const e=smI%
   else if(ib%2===0)[root+12,root+16,root+19].forEach(q=>tone(mf(q),nextT,S.st*1.6,.018));
   if(S.bell&&e%2===0)tone(3200,nextT,.05,.02,'square');
   nextT+=S.st;smI++;if(smI%S.len===0&&smI>=S.len*2&&cfg.room===1&&XMS.includes(song)){nextXmas();return}}}
-/* ---------- move your save to another device ---------- */
-let noSave=false;
-const b64=s=>btoa(unescape(encodeURIComponent(s))),ub64=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
-function saveCode(){save();return 'CATSAVE1:'+b64(JSON.stringify({m:localStorage.getItem('ccg1')||'',c:localStorage.getItem('ccg1c')||'[]'}))}
-function saveFile(){save();const d=JSON.stringify({v:1,m:localStorage.getItem('ccg1')||'',c:localStorage.getItem('ccg1c')||'[]',r:localStorage.getItem('ccg1r')||'[]'}),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/json'}));a.download='cat-game-save-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('save file downloaded')}
-function importSave(t){try{t=String(t||'').trim();const o=t.startsWith('CATSAVE1:')?JSON.parse(ub64(t.slice(9))):JSON.parse(t);if(!o||typeof o.m!=='string'||!o.m)throw 0;const m=JSON.parse(o.m);if(!m||typeof m!=='object')throw 0;
- noSave=true;localStorage.setItem('ccg1',o.m);if(typeof o.c==='string')localStorage.setItem('ccg1c',o.c);if(typeof o.r==='string')localStorage.setItem('ccg1r',o.r);toast('save loaded! restarting the game...');setTimeout(()=>location.reload(),900)}catch(e){toast('that save did not work. make sure you copied all of it')}}
-const saveTab=()=>`<div class="sec"><h3>move your save</h3><p class="note" style="margin-top:0">take your cats and progress to another device or browser. the code has everything except recorded meows; the file has everything.</p><div class="row"><button data-a="sx">copy save code</button><button data-a="sf">download save file</button></div></div>
- <div class="sec"><h3>load a save</h3><textarea id="sci" rows="3" style="width:100%;font:inherit;font-size:13px;background:var(--chip);color:var(--ink);border:2px solid var(--ink)" placeholder="paste a save code here" aria-label="save code"></textarea><div class="row" style="margin-top:6px"><button data-a="si">load this code</button><button data-a="sl">open a save file</button></div><p class="note">loading replaces the cats and progress on this device.</p></div>`;
+let noSave=false; // set right before reloading with a save from the account, so the old one is not written back
 
 /* ---------- achievements: each one gives you something ---------- */
 const ST={pets:0,treats:0,photos:0,shares:0,made:0,rooms:1,wx:0,gifts:0,adopt:0};
@@ -874,7 +866,7 @@ const ICONS={menu:'M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z',
 function iconize(root){root.querySelectorAll('svg[data-ic]').forEach(s=>{s.setAttribute('viewBox','0 0 16 16');s.setAttribute('fill','currentColor');s.setAttribute('aria-hidden','true');s.innerHTML=`<path fill-rule="evenodd" d="${ICONS[s.dataset.ic]}"/>`})}iconize(document);
 function clk(){const k=$('clock');k.style.display=clockOn&&mode!=='title'?'block':'none';k.textContent=cfg.xc?xmas():new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:!cfg.h24})}
 setInterval(clk,1000);
-const PANELS=['title','pause','set','cats','cr','phs','help','rooms','mk','sh','ach','pmr','fr','cl'];
+const PANELS=['title','pause','set','cats','cr','phs','help','rooms','mk','sh','ach','pmr','cl'];
 function showOnly(id){PANELS.forEach(p=>$(p).classList.toggle('hid',p!==id))}
 let base='play';
 function setMode(m){if(m==='play'||m==='clicker')base=m;mode=m;panel=null;back=null;CK.on=base==='clicker'&&m!=='title';
@@ -882,7 +874,7 @@ function setMode(m){if(m==='play'||m==='clicker')base=m;mode=m;panel=null;back=n
  const live=m==='play'||m==='clicker',o=$('ov');o.style.display=live?'none':'flex';o.style.background=m==='title'?'#3b2f5c':'';$('tb').style.display=m==='title'?'block':'none';
  $('ckv').classList.toggle('hid',!CK.on);showOnly(m==='title'?'title':m==='pause'?'pause':null);
  if(m!=='play'){setEdit(false);if(photo)photoMode(false);$('mp').classList.add('hid')}
- $('tbar').classList.toggle('hid',m!=='play'||edit||photo);$('dec').hidden=$('m-room').hidden=CK.on;$('res-l').textContent=CK.on?'back to clicking':'back to the room';
+ $('tbar').classList.toggle('hid',m!=='play'||edit||photo);$('m-room').hidden=CK.on;$('res-l').textContent=CK.on?'back to clicking':'back to the room';
  syncMu();clk();if(m==='clicker')ckEnter();
  if(m==='play'&&!cfg.seen)setTimeout(()=>{if(mode==='play'&&!panel&&!cfg.seen){cfg.seen=true;save();showHelp()}},700)}
 // panels open over the room; closing goes back to where you came from
@@ -894,42 +886,33 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mp').c
 function syncMu(){$('t-mus').classList.toggle('off',!music);$('t-mus').setAttribute('aria-label',music?'music (on)':'music (off)')}
 function openMp(){$('sg').value=music?String(song):'off';$('mp').classList.remove('hid')}
 $('sg').insertAdjacentHTML('beforeend',SONGN.map((n,i)=>`<option value="${i}">${n}</option>`).join(''));$('sg').onchange=()=>{const v=$('sg').value;if(v==='off')setMusic(false);else{song=+v;sx=sy=0;setMusic(true)}};$('mc').onclick=()=>$('mp').classList.add('hid');
-$('t-menu').onclick=()=>setMode('pause');$('t-room').onclick=$('m-room').onclick=()=>openRooms();$('t-mk').onclick=$('m-mk').onclick=()=>openMk();$('m-ach').onclick=()=>openAch();$('m-fr').onclick=()=>openFr();$('t-cats').onclick=()=>openCats();$('t-dec').onclick=()=>setEdit(true);
+$('t-menu').onclick=()=>setMode('pause');$('t-room').onclick=$('m-room').onclick=()=>openRooms();$('t-mk').onclick=$('m-mk').onclick=()=>openMk();$('m-ach').onclick=()=>openAch();$('t-cats').onclick=()=>{ctab=0;openCats()};$('t-dec').onclick=()=>setEdit(true);
 $('t-mus').onclick=()=>$('mp').classList.contains('hid')?openMp():$('mp').classList.add('hid');
 $('t-fs').onclick=$('fsb').onclick=()=>setFS(!document.body.classList.contains('fs'));
-$('res').onclick=()=>setMode(base);$('m-cats').onclick=()=>openCats();$('dec').onclick=()=>{setMode('play');setEdit(true)};
+$('res').onclick=()=>setMode(base);$('m-cats').onclick=()=>{ctab=0;openCats()};
 $('st1').onclick=$('st2').onclick=()=>{openPanel('set');renderSet()};$('m-help').onclick=()=>showHelp();$('quit').onclick=()=>setMode('title');
-function showHelp(){const t=mob.matches?'tap':'click',L=[['♥',`${t} a cat to pet it`],['↕','drag a cat to pick it up. drop it on a cat tower and it will nap there'],['•',`${t} the floor to drop a treat`],['✦',[`${t} the lamp, window, radio, plant, fishbowl or yarn ball`,`${t} the tree, the window and the record player`,`${t} the bird feeder, wind chime, plants, tea and window`,`${t} the fireplace, bookshelf, globe, armchair and window`,`${t} the jack-o-lanterns, cauldron, candles, spider and the ghost`,`${t} the wood stove, kettle, mittens, cocoa and snow globe`][cfg.room]],['\u2661','the more you pet and feed a cat, the better friends you become. shy cats open up as you get to know them'],['\u2302','stray cats visit sometimes. feed one on three visits and it moves in'],['⌂','rooms lets you pick a room and the weather. decorate lets you move things around'],['\u270e','create has colors, sharing, photo mode and your meows'],['☺','change names, colors and hats in my cats']];
+function showHelp(){const t=mob.matches?'tap':'click',L=[['♥',`${t} a cat to pet it`],['↕','drag a cat to pick it up. drop it on a cat tower and it will nap there'],['•',`${t} the floor to drop a treat`],['✦',[`${t} the lamp, window, radio, plant, fishbowl or yarn ball`,`${t} the tree, the window and the record player`,`${t} the bird feeder, wind chime, plants, tea and window`,`${t} the fireplace, bookshelf, globe, armchair and window`,`${t} the jack-o-lanterns, cauldron, candles, spider and the ghost`,`${t} the wood stove, kettle, mittens, cocoa and snow globe`][cfg.room]],['\u2661','the more you pet and feed a cat, the better friends you become. shy cats open up as you get to know them'],['\u2302','stray cats visit sometimes. feed one on three visits and it moves in'],['⌂','rooms lets you pick a room, the weather and the clock'],['\u270e','create has decorating, cat colors, sharing and photo mode'],['☺','my cats has names, colors, hats, friendships and meows']];
  if(CK.on)L.splice(0,L.length,['\u2665',`${t} ${ckCat().name} to catch fish`],['\u2191','boosts catch fish for you, even while you are away'],['\u2605','treats make everything catch extra fish for a little while'],['\u2022','watch for golden fish swimming by and catch them for a big bonus'],['\u2302','room decor unlocks new things to place in your room'],['\u2606','finish goals to earn fish and unlock new things in the shop'],['\u266a','tap fast to build a purr streak: taps catch up to 2\u00d7 fish'],['\u2194','use the arrows under the cat to switch cats'],['\u2661','cats who are better friends with you catch more fish per tap']);if(!mob.matches)L.push(['⎋','press Esc any time for the menu']);
  $('helpl').innerHTML=L.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('');openPanel('help')}
 /* settings */
 let stab=0;
-function renderSet(){let h='<div class="tabs">'+['general','sound','account'].map((t,i)=>`<button data-a="t" data-v="${i}" aria-pressed="${stab===i}">${t}</button>`).join('')+'</div>';
- if(stab===0)h+=`<div class="sec"><h3>room</h3><div class="row"><span>${ROOMS[cfg.room]}</span><button data-a="rooms">change room or weather</button></div></div><div class="sec"><h3>clock</h3><div class="row">${clockBtns()}</div></div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div><p class="note">version ${APP_VERSION}</p>`;
- else if(stab===2)h+=acctSec()+saveTab();
- else h+=sndTab()+`<div class="sec"><h3>how often cats meow</h3><div class="row"><select id="mf" aria-label="how often cats meow">${opt2(FREQS,cfg.freq)}</select></div><p class="note">choose each cat's meow in my cats.</p></div>`+recTab();
- $('setbody').innerHTML=h}
-$('setbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,v=+b.dataset.v;
- if(a==='t')stab=v;else if(a==='mu')setMusic(!music);else if(a==='ck'){clockOn=v>0;cfg.h24=v===2;cfg.xc=v===3;clk()}
- else if(a==='sx'){const c=saveCode(),fb=()=>{$('sci').value=c;$('sci').select();toast('copy the code in the box')};try{navigator.clipboard.writeText(c).then(()=>toast('save code copied! paste it on your other device'),fb)}catch(e){fb()}return}
- else if(a==='gin')return gIn();else if(a==='gout')return gOut();else if(a==='gsv')return cloudPut(true).then(()=>{if(!CL.err)toast('saved to your account')});else if(a==='gask')return openCl();
+function renderSet(){$('setbody').innerHTML=`<div class="sec"><h3>volume</h3>${[['mu','music'],['sx','sound effects'],['me','meows']].map(([k,n])=>`<label class="vol"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${Math.round(cfg.vol[k]*100)}" aria-label="${n} volume"><b>${Math.round(cfg.vol[k]*100)}</b></label>`).join('')}<p class="note">turn the music on or off and pick a song with the ♪ button.</p></div><div id="acct" style="width:100%">${acctSec()}</div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div><p class="note">version ${APP_VERSION}</p>`}
+$('setbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(a==='gin')return gIn();else if(a==='gout')return gOut();else if(a==='gsv')return cloudPut(true).then(()=>{if(!CL.err)toast('saved to your account')});else if(a==='gask')return openCl();
  else if(a==='gdel'){if(!CL.user)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='tap again to delete it';return}const u=CL.user;CL.ready=false;return fb.del(u.uid).then(()=>{localStorage.removeItem('ccg1s');return fb.signOut()}).then(()=>toast('your account save is deleted and you are signed out. your cats are still on this device'),()=>{CL.ready=true;toast('could not delete it right now. try again later')})}
- else if(a==='sf')return saveFile();else if(a==='sl')return $('svf').click();
- else if(a==='si'){if(!$('sci').value.trim())return toast('paste a save code first');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='tap again to replace this save';return}return importSave($('sci').value)}
- else if(a==='rec')return recToggle();else if(a==='up')return $('up').click();else if(a==='rp')return sfx('meow',5+v);else if(a==='rd')return delRec(v);
- else if(a==='n'){cfg.n=v;buildCats()}else if(a==='rooms'){openRooms(true);back=()=>{openPanel('set',true);renderSet()};return}else if(a==='fs')setFS(!document.body.classList.contains('fs'));
- renderSet()};
-$('setbody').onchange=e=>{const t=e.target;if(t.id==='ss'){song=+t.value;sx=sy=0;setMusic(true);renderSet()}else if(t.id==='mf')cfg.freq=+t.value};
+ else if(a==='fs'){setFS(!document.body.classList.contains('fs'));renderSet()}};
+$('setbody').oninput=e=>{const t=e.target,k=t.dataset.vol;if(!k)return;cfg.vol[k]=+t.value/100;applyVol();t.nextElementSibling.textContent=t.value};
+$('setbody').onchange=e=>{const k=e.target.dataset.vol;if(!k)return;initAudio();if(k==='me')sfx('meow',cfg.cats[0].m|0);else if(k==='sx')sfx('chime');save()};
 /* my cats */
 let crFor=0;
 function syncMeows(v){if(cfg.same)cfg.cats.forEach(c=>c.m=v);cats.forEach((c,k)=>c.m=cfg.cats[k].m|0)}
 function openCats(sub){openPanel('cats',sub);renderCats()}
-function relBox(i){const q=cfg.cats[i],nm=esc(q.name||DEF[i]),f=q.fr||0,l=lvOf(FL,f),nx=FL[l+1];
- let h=`<div class="cb" style="display:block"><div class="sec"><h3>${nm} and you</h3><div class="hearts">${[1,2,3,4].map(k=>`<span class="${k<=l?'on':''}">\u2665</span>`).join('')}<b>${FL[l][1]}</b></div>${nx?`<div class="bar" style="margin-top:6px"><i style="width:${Math.round((f-FL[l][0])/(nx[0]-FL[l][0])*100)}%"></i></div><p class="note">pet ${nm}, drop treats and play with the yarn. next: ${nx[1]}.</p>`:'<p class="note">the best of friends. best friends bring you presents.</p>'}<button data-a="fr" style="margin-top:8px">see all friendships</button></div>`;
- if(cfg.n>1)h+=`<div class="sec" style="margin-top:12px"><h3>${nm}'s cat friends</h3>`+cfg.cats.slice(0,cfg.n).map((t,k)=>{if(k===i)return '';const v=cfg.bonds[bk(q.id,t.id)]||0;return `<div class="relr"><span>${esc(t.name||DEF[k])}</span><div class="bar"><i style="width:${Math.round(v)}%"></i></div><small>${BL[lvOf(BL,v)][1]}</small></div>`}).join('')+'<p class="note">cats make friends by hanging out, napping near each other and playing with the yarn together. best friends nap side by side.</p></div>';
- return h+'</div>'}
-function renderCats(){if(oc>=cfg.n)oc=cfg.n-1;const s=cfg.cats[oc],i=oc,cur=COLORS[s.c];
- let h='<div class="tl">'+cfg.cats.slice(0,cfg.n).map((t,k)=>`<div class="cc"><button class="ch" data-a="o" data-i="${k}" aria-expanded="${oc===k}"><canvas class="pv" data-p="${k}" width="28" height="28"></canvas><span>${esc(t.name||DEF[k])}</span><small class="hh">${'\u2665'.repeat(flv(k))}</small></button></div>`).join('')+'</div>'+(cfg.n<5?`<p class="note" style="margin:0;text-align:center">${cfg.stray&&cfg.stray.trust?esc(cfg.stray.name)+' the stray trusts you '+cfg.stray.trust+' of 3. feed them when they visit and they will move in.':'stray cats visit the room sometimes. feed one on three visits and it will move in.'}</p>`:'');
+let ctab=0;function rrM(){if(panel==='cats'&&ctab===2)renderCats()}
+const meowTab=()=>`<div class="sec"><h3>how often cats meow</h3><div class="row"><select id="mf" aria-label="how often cats meow">${opt2(FREQS,cfg.freq)}</select></div><p class="note">cats who are better friends with you meow more. pick each cat's meow in the cats tab.</p></div>`+recTab();
+function renderCats(){if(oc>=cfg.n)oc=cfg.n-1;const s=cfg.cats[oc],i=oc,cur=COLORS[s.c],tb='<div class="tabs" style="width:100%">'+['cats','friendships','meows'].map((t,k)=>`<button data-a="ct" data-v="${k}" aria-pressed="${ctab===k}">${t}</button>`).join('')+'</div>';
+ if(ctab===1){$('catbody').innerHTML=tb+'<div id="frbody" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:center"></div>';renderFr();return}
+ if(ctab===2){$('catbody').innerHTML=tb+meowTab();return}
+ let h=tb+'<div class="tl">'+cfg.cats.slice(0,cfg.n).map((t,k)=>`<div class="cc"><button class="ch" data-a="o" data-i="${k}" aria-expanded="${oc===k}"><canvas class="pv" data-p="${k}" width="28" height="28"></canvas><span>${esc(t.name||DEF[k])}</span><small class="hh">${'\u2665'.repeat(flv(k))}</small></button></div>`).join('')+'</div>'+(cfg.n<5?`<p class="note" style="margin:0;text-align:center">${cfg.stray&&cfg.stray.trust?esc(cfg.stray.name)+' the stray trusts you '+cfg.stray.trust+' of 3. feed them when they visit and they will move in.':'stray cats visit the room sometimes. feed one on three visits and it will move in.'}</p>`:'');
  h+=`<div class="cb"><span>name</span><input id="nm" maxlength="12" value="${esc(s.name||'')}" placeholder="${DEF[i]}">
  <span>color</span><div><div class="row">${COLORS.map((c,j)=>`<button class="sw" title="${esc(c.n)}" aria-label="${esc(c.n)}" aria-pressed="${s.c===j}" data-a="c" data-v="${j}" style="background:${c.sw||c.b}"></button>`).join('')}<button class="sw add" data-a="new" title="make a new color" aria-label="make a new color">+</button></div>
  <div class="row" style="justify-content:flex-start;margin-top:8px"><span style="opacity:.8">${esc(cur.n)}</span>${cur.cust?'<button data-a="ce">edit this color</button>':''}<button data-a="new">make a new color</button></div></div>
@@ -937,12 +920,12 @@ function renderCats(){if(oc>=cfg.n)oc=cfg.n-1;const s=cfg.cats[oc],i=oc,cur=COLO
  ${s.h?`<span>hat color</span><div class="row">${PAL.map((c,j)=>`<button class="sw" title="${PALN[j]}" aria-label="${PALN[j]}" aria-pressed="${(s.k||0)===j}" data-a="k" data-v="${j}" style="background:${c}"></button>`).join('')}</div>`:''}
  <span>meow</span><div class="row"><select id="ms" aria-label="meow sound">${opt2(allMeows(),s.m|0)}</select><button data-a="mp">play</button></div></div>
  <label class="chk"><input type="checkbox" id="sm"${cfg.same?' checked':''}> same meow for all cats</label>
- ${relBox(i)}
  ${cfg.n>1?`<button data-a="rm">remove ${esc(s.name||DEF[i])}</button>`:''}`;
  $('catbody').innerHTML=h;pvs()}
 $('catbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,v=+b.dataset.v,q=cfg.cats[oc];
  if(a==='o')oc=+b.dataset.i;
- else if(a==='fr'){openFr(true);back=()=>openCats(true);return}
+ else if(a==='ct')ctab=v;
+ else if(a==='rec')return recToggle();else if(a==='up')return $('up').click();else if(a==='rp')return sfx('meow',5+v);else if(a==='rd')return delRec(v);
  else if(a==='rm'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='tap again to remove';return}cfg.cats.forEach((c,k)=>{if(k>oc&&!c.name)c.name=DEF[k]});cfg.cats.splice(oc,1);cfg.cats.push({c:0,h:0});cfg.n--;oc=Math.max(0,oc-1);buildCats()}
  else if(a==='c'){q.c=v;if(COLORS[v].cust){q.m=COLORS[v].m|0;syncMeows(q.m)}buildCats()}
  else if(a==='k'){q.k=v;buildCats()}
@@ -951,7 +934,7 @@ $('catbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a
  else if(a==='ce'){crFor=oc;crBack='cats';const c=COLORS[q.c];cs={i:q.c,n:c.n,b:c.b,d:c.d,d2:c.d2||'#2a2a33',pt:c.pt,e:c.e,m:c.m|0};return openCr()}
  renderCats()};
 $('catbody').oninput=e=>{if(e.target.id!=='nm')return;const v=e.target.value;cfg.cats[oc].name=v;if(cats[oc])cats[oc].name=v||DEF[oc];const sp=$('catbody').querySelector('.ch[data-i="'+oc+'"] span');if(sp)sp.textContent=v||DEF[oc]};
-$('catbody').onchange=e=>{const t=e.target,q=cfg.cats[oc];if(t.id==='hs'){if(!hatOK(+t.value))return renderCats();q.h=+t.value;buildCats();renderCats()}else if(t.id==='ms'){q.m=+t.value;syncMeows(q.m);sfx('meow',q.m)}else if(t.id==='sm'){cfg.same=t.checked;if(cfg.same)syncMeows(q.m|0)}};
+$('catbody').onchange=e=>{const t=e.target,q=cfg.cats[oc];if(t.id==='mf'){cfg.freq=+t.value;return}if(t.id==='hs'){if(!hatOK(+t.value))return renderCats();q.h=+t.value;buildCats();renderCats()}else if(t.id==='ms'){q.m=+t.value;syncMeows(q.m);sfx('meow',q.m)}else if(t.id==='sm'){cfg.same=t.checked;if(cfg.same)syncMeows(q.m|0)}};
 /* create a color */
 const PATS=['solid','tabby stripes','spots','patches','tuxedo (white chest)','calico patches','points (darker face)','tabby & white'];
 const newCs=()=>({i:-1,n:'',b:'#e8964a',d:'#a8591f',d2:'#2a2a33',pt:1,e:'#7fe0b0',m:cfg.cats[crFor]?cfg.cats[crFor].m|0:0});
@@ -1013,7 +996,6 @@ $('phbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=
 $('phbody').onchange=e=>{if(e.target.id==='ppt'){cs.pt=+e.target.value;renderPh()}};
 $('phbody').onpointerdown=e=>{if(e.target.id!=='phc')return;const r=e.target.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*PH.w),y=Math.floor((e.clientY-r.top)/r.height*PH.h),p=sample(x,y),t=PH.tgt;
  cs[t]=hex3(p);if(t==='b'&&(cs.pt===0||cs.pt===4))cs.d=hex3(p.map(v=>v*.72));if(t==='d'&&(cs.pt===0||cs.pt===4))cs.pt=1;PH.mk[t]=[x,y];renderPh()};
-$('svf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>importSave(r.result);r.readAsText(f)};
 $('ph').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openPhoto(f)};
 /* ---------- clicker: screen, shop, golden fish ---------- */
 let ckT={blink:0,nb:2,happy:0,ear:0,ne:5,hop:0},ckP=[],ckTab=0,goldT=rnd(25,50),ckLast='';
@@ -1060,9 +1042,9 @@ document.addEventListener('keydown',e=>{if(mode==='clicker'&&!panel&&(e.key===' 
 function setRoom(v){if(!inSeason(v))return;cfg.room=v;song=ROOMSONG[v];sx=sy=0;sel=-1;selR=-1;ST.rooms|=1<<v;save()}
 function openRooms(sub){openPanel('rooms',sub);renderRooms()}
 function renderRooms(){$('roomsb').innerHTML=`<div class="rg">${ROOMS.map((n,i)=>{const ok=inSeason(i);return `<button data-a="r" data-v="${i}" aria-pressed="${cfg.room===i}"${ok?'':' disabled'}><canvas width="192" height="108" data-rt="${i}"></canvas><span>${n}${i===1?' <small>limited time</small>':i>3&&ok?' <small>this season only</small>':''}${ok?'':` <small>${SEAS[i]}</small>`}</span></button>`}).join('')}</div>
- <div class="sec"><h3>weather outside</h3><div class="row">${WXN.map((t,i)=>`<button data-a="wx" data-v="${i}" aria-pressed="${(cfg.wx|0)===i}">${t}</button>`).join('')}</div></div>`;
+ <div class="sec"><h3>weather outside</h3><div class="row">${WXN.map((t,i)=>`<button data-a="wx" data-v="${i}" aria-pressed="${(cfg.wx|0)===i}">${t}</button>`).join('')}</div></div><div class="sec"><h3>clock</h3><div class="row">${clockBtns()}</div></div>`;
  const m=ctx,r0=cfg.room;try{document.querySelectorAll('[data-rt]').forEach(k=>{ctx=k.getContext('2d');cfg.room=+k.dataset.rt;room()})}finally{ctx=m;cfg.room=r0}}
-$('roomsb').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=+b.dataset.v;if(b.dataset.a==='r'){setRoom(v);closePanel();toast('welcome to the '+ROOMS[v]+(v===0?' room':''))}else if(b.dataset.a==='wx'){cfg.wx=v;renderRooms()}};
+$('roomsb').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=+b.dataset.v;if(b.dataset.a==='r'){setRoom(v);closePanel();toast('welcome to the '+ROOMS[v]+(v===0?' room':''))}else if(b.dataset.a==='wx'){cfg.wx=v;renderRooms()}else if(b.dataset.a==='ck'){clockOn=v>0;cfg.h24=v===2;cfg.xc=v===3;clk();renderRooms()}};
 /* ---------- create: everything creative in one place ---------- */
 let back=null,crBack='cats';const reMk=()=>openMk(true);
 function openMk(sub){openPanel('mk',sub);renderMk()}
@@ -1075,7 +1057,7 @@ $('mkb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.d
  else if(a==='cats'){openCats(true);back=reMk}
  else if(a==='dec'){back=null;setMode('play');setEdit(true)}
  else if(a==='pm'){back=null;setMode('play');photoMode(true)}
- else if(a==='mw'){stab=1;openPanel('set',true);renderSet();back=reMk}};
+ else if(a==='mw'){ctab=2;openCats(true);back=reMk}};
 /* ---------- photo mode ---------- */
 let photo=false,pmFrame=1,PM=null;
 function photoMode(on){photo=on;if(on)setEdit(false);document.body.classList.toggle('photo',on);$('pm').classList.toggle('hid',!on);$('tbar').classList.toggle('hid',on||mode!=='play'||edit);$('pmf').textContent='frame: '+(pmFrame?'polaroid':'none');if(on)toast('move your cats where you like, then take the photo')}
@@ -1144,7 +1126,7 @@ function sumSave(s){try{const d=JSON.parse(s),n=Math.max(1,Math.min(5,(d.cfg&&d.
 function openCl(){openPanel('cl');const r=CL.ask;if(!r)return;save();$('clbody').innerHTML=`<p class="note" style="margin:0;font-size:16px;text-align:center">${CL.user&&syncInfo()&&syncInfo().uid===CL.user.uid?'you played on another device since this one last saved.':'your account already has a save, and this device has one too.'} which one do you want to keep?</p>
  <button class="pri clc" data-a="acc"><b>use my account's save</b><small>${sumSave(r.m)}</small></button>
  <button class="clc" data-a="dev"><b>keep this device's save</b><small>${sumSave(localStorage.getItem('ccg1')||'')}</small><small>this replaces the save in your account</small></button>`}
-function rsSet(){if(panel==='set'&&stab===2)renderSet()}
+function rsSet(){const e=$('acct');if(e&&panel==='set')e.innerHTML=acctSec()}
 const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<60?'just now':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago'};
 const acctSec=()=>{const u=CL.user,er=CL.err?`<p class="note" style="color:#ffb4a8">${esc(CL.err)}</p>`:'';
  if(!u)return `<div class="sec"><h3>account</h3><p class="note" style="margin-top:0">sign in to keep your cats safe in your account and play on any device. you can still play without signing in.</p><div class="row"><button class="pri" data-a="gin">sign in with Google</button></div>${er}</div>`;
