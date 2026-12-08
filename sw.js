@@ -24,7 +24,7 @@ function networkFirst(req) {
     const fallback = () => cache.match(req, { ignoreSearch: true }).then(r => r || cache.match('./'));
     const timer = setTimeout(() => { fallback().then(r => { if (r && !done) { done = true; resolve(r); } }); }, 4000);
     fetch(req, { cache: 'no-store' }).then(res => {
-      if (res.ok) cache.put(req, res.clone());
+      if (res.ok && !new URL(req.url).search) cache.put(req, res.clone());
       clearTimeout(timer);
       if (!done) { done = true; resolve(res); }
     }).catch(() => {
