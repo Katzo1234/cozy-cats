@@ -186,7 +186,7 @@ h1{font-size:34px;margin:0}
 <input type="file" id="up" accept="audio/*" hidden><input type="file" id="ph" accept="image/*" hidden>
 </div>
 <script>
-const APP_VERSION='2026.12.09-0337';
+const APP_VERSION='2026.12.09-0346';
 // phones: the room is 192x140 held upright and 192x108 held sideways (setting 'ccg1o': auto, up, side)
 const ORI=(()=>{try{return localStorage.getItem('ccg1o')||'auto'}catch(e){return'auto'}})(),MOBL=matchMedia('(pointer:coarse),(max-width:800px)').matches,oriLand=()=>innerWidth>innerHeight,SIDE=MOBL&&(ORI==='side'||(ORI==='auto'&&oriLand()));document.body.classList.toggle('side',SIDE);
 const cv=document.getElementById('c'),W=192,H=MOBL&&!SIDE?140:108,FY=H-4,RO=(H-108)>>1;cv.height=H;let ctx=cv.getContext('2d');
