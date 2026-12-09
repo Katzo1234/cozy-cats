@@ -122,6 +122,20 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 .scr{width:100%;max-width:520px}
 #ckv{flex-direction:column}#ckst{padding-top:58px}#cks{height:64vh;height:64dvh;border-left:0;border-right:0;padding:10px}#cks .hd{margin-bottom:-4px}#ckshop{left:0;right:0;width:100%;min-width:0;transform:none;border-left:0;border-right:0;font-size:19px}#ckshop:hover:not(:disabled){transform:none}#ckst{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 62px)}#cks .tabs{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start}#ckgoal{font-size:12px;margin-top:0;padding:3px 6px}#cks .tabs button{flex:none;font-size:14px;padding:4px 8px}#ckc{height:min(46vh,46dvh,84vw)}
 }
+@media (pointer:coarse),(max-width:800px){body.side{display:flex;align-items:center;justify-content:center}body.side #c{width:min(100vw,calc(100dvh*192/108));height:auto;touch-action:manipulation}body.side.editing #c{width:min(100vw,calc((100dvh - 160px)*192/108));height:auto}}
+#setbody .seg{display:flex;gap:6px;width:100%}#setbody .seg button{flex:1 1 0;width:auto;min-width:0;padding:7px 4px;font-size:15px;text-align:center;justify-content:center}
+/* wide, short screens (phones held sideways): title buttons in two columns, menu in two columns, clicker cat beside its numbers */
+@media (orientation:landscape) and (max-height:540px){
+h1{font-size:34px;margin:0}
+#title{display:grid;grid-template-columns:repeat(2,auto);gap:10px 14px;justify-items:center;align-items:center}#title h1{grid-column:1/-1}
+.big{width:210px;font-size:22px;padding:4px 16px}
+.scr{width:min(94vw,660px);max-width:660px;padding:10px 14px 14px;gap:10px}#title{width:auto}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ckst{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;justify-items:center;column-gap:28px;row-gap:4px;padding:52px 24px calc(env(safe-area-inset-bottom,0px) + 54px)}
+#ckcombo,#ckn,#ckr,#ckboost,#ckgoal{grid-column:1}
+#ckc{grid-column:2;grid-row:1/span 5;height:min(56dvh,56vh,38vw)}#ckpick{font-size:17px}
+#ckpick{grid-column:2;grid-row:6}
+}
 </style>
 </head>
 <body class="title">
@@ -173,7 +187,9 @@ body.editing #c{height:calc(100dvh - 160px);width:calc((100dvh - 160px)*192/140)
 </div>
 <script>
 const APP_VERSION='2026.12.09-0309';
-const cv=document.getElementById('c'),W=192,H=matchMedia('(pointer:coarse),(max-width:800px)').matches?140:108,FY=H-4,RO=(H-108)>>1;cv.height=H;let ctx=cv.getContext('2d');
+// phones: the room is 192x140 held upright and 192x108 held sideways (setting 'ccg1o': auto, up, side)
+const ORI=(()=>{try{return localStorage.getItem('ccg1o')||'auto'}catch(e){return'auto'}})(),MOBL=matchMedia('(pointer:coarse),(max-width:800px)').matches,oriLand=()=>innerWidth>innerHeight,SIDE=MOBL&&(ORI==='side'||(ORI==='auto'&&oriLand()));document.body.classList.toggle('side',SIDE);
+const cv=document.getElementById('c'),W=192,H=MOBL&&!SIDE?140:108,FY=H-4,RO=(H-108)>>1;cv.height=H;let ctx=cv.getContext('2d');
 const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
 let night=false,lamp=true,T=0,sway=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -762,8 +778,8 @@ function gSleep(st){const{G,fe,ft,cap}=cGridT(),b=st.bob*.6;
  fe(44,47-b,12,10+b,'H');fe(33,49-b*.5,21,9+b*.5,'B');
  fe(17,47,10.5,8.5,'D');ft([23,46],[28,50],[22,53],'D');fe(11,51,4.6,3.2,'M');
  ft([6.5,44],[7.5,33],[15,39],'E');ft([8.5,41.5],[9,36.5],[13,40],'I','E');
- fe(21,55.5,6,2.2,'P');
- cap([[55,51],[52,55],[45,57.5],[35,58],[24,58],[15,57.5],[9,56]],3,2.3,'T');return G}
+ fe(22,54.5,6,2.2,'P');
+ cap([[54,41],[58,46],[56,50.5],[47,52.5],[35,53],[26,52.5],[20,51],[17.5,47.5]],3,2.4,'T');return G}
 // shared painter: flat colours, one hard shadow band, a few drawn-in contour lines and a dark outline
 function cPaint(x2,c,st,G,face){const pt=c.pt!=null?c.pt:(c.st?1:0),OUT=mix(c.d,'#120c18',.62),OUT2=mix(c.d,'#120c18',.42),WH='#f4f2ee',at=(x,y)=>x<0||y<0||x>=CW||y>=CH?null:G[y*CW+x],lw=lumO([1,3,5].map(i=>parseInt(c.b.substr(i,2),16)))>170,fc=face.c,vert=face.v;
  const m=ctx;ctx=x2;x2.save();x2.translate(0,12);try{
@@ -786,7 +802,7 @@ function cPaint(x2,c,st,G,face){const pt=c.pt!=null?c.pt:(c.st?1:0),OUT=mix(c.d,
   if((r==='B'||r==='C')&&up&&(up.r==='D'||up.r==='M'))k=2;
   if((r==='L'||r==='P')&&((lf&&R2(lf)!=='L'&&R2(lf)!=='P')||(rt&&R2(rt)!=='L'&&R2(rt)!=='P')))k=2;
   if(r==='H'&&((rt&&rt.r==='B'&&x<32&&!face.side)||(lf&&lf.r==='B'&&x>32&&!face.side)))k=2;
-  if(r==='P'&&dn===null)k=1;if(r==='T'&&dn&&dn.r!=='T'&&s>.2)k=1;
+  if(r==='P'&&dn===null)k=1;if(r==='T'&&dn&&dn.r!=='T'&&s>.2)k=1;if(r==='T'&&up&&up.r!=='T')k=2;
   if(face.side&&r==='H'&&lf&&(lf.r==='B'||lf.r==='C')&&s>-.2)k=2;
   if(far)k=Math.max(1,k);
   R(x,y,1,1,k===2?mix(col,'#1a1020',.42):k===1?mix(col,'#2a1830',.26):k===-1?mix(col,'#ffffff',.2):col)}
@@ -1105,8 +1121,8 @@ function showHelp(){const t=mob.matches?'tap':'click',L=[['♥',`${t} a cat to p
  $('helpl').innerHTML=L.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('');openPanel('help')}
 /* settings */
 let stab=0;
-function renderSet(){$('setbody').innerHTML=`<div class="sec"><h3>volume</h3>${[['mu','music'],['sx','sound effects'],['me','meows']].map(([k,n])=>`<label class="vol"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${Math.round(cfg.vol[k]*100)}" aria-label="${n} volume"><b>${Math.round(cfg.vol[k]*100)}</b></label>`).join('')}<p class="note">turn the music on or off and pick a song with music in the menu.</p></div><div id="acct" style="width:100%">${acctSec()}</div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div><p class="note">version ${APP_VERSION}</p>`}
-$('setbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+function renderSet(){$('setbody').innerHTML=`<div class="sec"><h3>volume</h3>${[['mu','music'],['sx','sound effects'],['me','meows']].map(([k,n])=>`<label class="vol"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vol="${k}" value="${Math.round(cfg.vol[k]*100)}" aria-label="${n} volume"><b>${Math.round(cfg.vol[k]*100)}</b></label>`).join('')}<p class="note">turn the music on or off and pick a song with music in the menu.</p></div><div id="acct" style="width:100%">${acctSec()}</div><div class="sec mobonly"><h3>phone screen</h3><div class="seg">${[['auto','turn with phone'],['up','upright'],['side','sideways']].map(([k,n])=>`<button data-ori="${k}"${ORI===k?' class="pri" aria-pressed="true"':''}>${n}</button>`).join('')}</div><p class="note">sideways shows the whole room and fits the menus to a wide screen. turn your phone to match.</p></div><div class="sec deskonly"><h3>screen</h3><div class="row"><button data-a="fs">${document.body.classList.contains('fs')?'exit full screen':'full screen'}</button></div></div><p class="note">version ${APP_VERSION}</p>`}
+$('setbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(b.dataset.ori){if(b.dataset.ori!==ORI){localStorage.setItem('ccg1o',b.dataset.ori);oriReload()}return}
  if(a==='gin')return gIn();else if(a==='gout')return gOut();else if(a==='gsv')return cloudPut(true).then(()=>{if(!CL.err)toast('saved to your account')});else if(a==='gask')return openCl();
  else if(a==='gdel'){if(!CL.user)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='tap again to delete it';return}const u=CL.user;CL.ready=false;return fb.del(u.uid).then(()=>{localStorage.removeItem('ccg1s');return fb.signOut()}).then(()=>toast('your account save is deleted and you are signed out. your cats are still on this device'),()=>{CL.ready=true;toast('could not delete it right now. try again later')})}
  else if(a==='fs'){setFS(!document.body.classList.contains('fs'));renderSet()}};
@@ -1352,11 +1368,17 @@ const ctr=()=>{if(mob.matches)scrollTo((document.documentElement.scrollWidth-inn
 document.addEventListener('pointerdown',()=>{if(!ac)setMusic(true)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))setFS(false)});
 $('up').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>200000)return toast('please use a smaller sound (under 200 KB)');const r=new FileReader();r.onload=()=>addRec(r.result);r.readAsDataURL(f)};
-const goPlay=()=>{unlockUI();setMode('play');if(mob.matches){const f=document.documentElement.requestFullscreen;if(f)f.call(document.documentElement).catch(()=>{});setTimeout(ctr,150)}};$('play').onclick=()=>goPlay();$('yul').onclick=()=>{setMode('yule');if(mob.matches){const f=document.documentElement.requestFullscreen;if(f)f.call(document.documentElement).catch(()=>{})}};$('m-yule').onclick=()=>setMode(base==='yule'?'play':'yule');$('clk').onclick=()=>{unlockUI();setMode('clicker')};
+const goPlay=()=>{unlockUI();setMode('play');if(mob.matches){const f=document.documentElement.requestFullscreen;if(f)f.call(document.documentElement).then(lockOri,()=>{});setTimeout(ctr,150)}};$('play').onclick=()=>goPlay();$('yul').onclick=()=>{setMode('yule');if(mob.matches){const f=document.documentElement.requestFullscreen;if(f)f.call(document.documentElement).then(lockOri,()=>{})}};$('m-yule').onclick=()=>setMode(base==='yule'?'play':'yule');$('clk').onclick=()=>{unlockUI();setMode('clicker')};
 cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t||mode!=='play')return;const r=cv.getBoundingClientRect(),x=(t.clientX-r.left)/r.width*W,y=(t.clientY-r.top)/r.height*H;
  const onC=cats.some(c=>x>c.x-10&&x<c.x+10&&y>c.y-15&&y<c.y+2),onO=items2.some(q=>{const b=ib(q);return x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]})||HITS[cfg.room].some(o=>{const d=OFF[cfg.room][o.o];return !d[2]&&x>=o.x+d[0]&&x<=o.x+o.w+d[0]&&y>=o.y+d[1]&&y<=o.y+o.h+d[1]});
  if(edit?onO:onC)e.preventDefault()},{passive:false});
 wxRoll();setMode('title');
+function lockOri(){const o=screen.orientation;if(!o||!o.lock||!MOBL)return;if(ORI==='side')o.lock('landscape').catch(()=>{});else if(ORI==='up')o.lock('portrait').catch(()=>{})}
+// switching layout needs a reload: save, remember where you were, and come back to it
+function oriReload(){save();if(mode!=='title')sessionStorage.setItem('ccg1r',base);location.reload()}
+{const rm=sessionStorage.getItem('ccg1r');if(rm){sessionStorage.removeItem('ccg1r');if(['play','clicker','yule'].includes(rm))setTimeout(()=>{if(rm==='play')unlockUI();setMode(rm)},0)}}
+{let t;const chk=()=>{clearTimeout(t);t=setTimeout(()=>{const a=document.activeElement;if(!MOBL||ORI!=='auto'||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;if(oriLand()!==SIDE)oriReload()},450)};addEventListener('resize',chk);if(screen.orientation)screen.orientation.addEventListener('change',chk)}
+document.addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume()});
 {const qc=new URLSearchParams(location.search).get('cat');if(qc){history.replaceState(null,'',location.pathname);openShare(false,'?cat='+qc)}}
 /* app install and updates: the service worker keeps an offline copy and fetches new versions */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
