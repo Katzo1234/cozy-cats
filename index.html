@@ -772,14 +772,14 @@ function gWalk(st){const{G,fe,ft,cap}=cGridT(),ph=st.f*Math.PI/2,by=st.f%2?-1:0,
  ft([17,26+by],[22.5,15+by],[26,27+by],'E');
  fe(16,31.5+by,10,9,'D');ft([21,33+by],[27,38+by],[20,39+by],'D');fe(9.5,35.5+by,4.8,3.6,'M');
  ft([7.5,27+by],[10,16+by],[16.5,24+by],'E');ft([9.5,25+by],[10.5,19+by],[14.5,24.5+by],'I','E');return G}
-// curled up asleep, tail wrapped round the front
-function gSleep(st){const{G,fe,ft,cap}=cGridT(),b=st.bob*.6;
- ft([16,40],[23,32],[25,42],'E');
- fe(44,47-b,12,10+b,'H');fe(33,49-b*.5,21,9+b*.5,'B');
- fe(17,47,10.5,8.5,'D');ft([23,46],[28,50],[22,53],'D');fe(11,51,4.6,3.2,'M');
- ft([6.5,44],[7.5,33],[15,39],'E');ft([8.5,41.5],[9,36.5],[13,40],'I','E');
- fe(22,54.5,6,2.2,'P');
- cap([[54,41],[58,46],[56,50.5],[47,52.5],[35,53],[26,52.5],[20,51],[17.5,47.5]],3,2.4,'T');return G}
+// curled up asleep, facing you: face to the front, belly and paws toward you, tail wrapped round the front. breathing swells the belly
+function gSleep(st){const{G,fe,ft,cap}=cGridT(),b=st.bob*.8;
+ fe(33,46,21,10,'B');fe(46,48.5,9,7.5,'H');fe(31,50.5,13+b,4.2+b*.6,'C');fe(41.5,54.5,3.4,2,'P');
+ cap([[54,48],[56.5,52],[51,55],[41,56.5],[32,56.8],[25,56.2]],3,2.4,'T');
+ ft([9.5,43],[10.5,33],[16.5,39],'E');ft([21.5,39],[27.5,33],[28.5,43],'E');
+ fe(19,45.5,10,8.5,'D');ft([10,46],[6.5,49],[10.5,50],'D');ft([28,46],[31.5,49],[27.5,50],'D');fe(19,49.5,4.4,2.7,'M');
+ ft([11.5,41],[11.8,36],[15,39],'I','E');ft([23,39],[26.5,36],[26.5,41],'I','E');
+ fe(14.5,54,3.3,2,'P');fe(23.5,54,3.3,2,'P');return G}
 // shared painter: flat colours, one hard shadow band, a few drawn-in contour lines and a dark outline
 function cPaint(x2,c,st,G,face){const pt=c.pt!=null?c.pt:(c.st?1:0),OUT=mix(c.d,'#120c18',.62),OUT2=mix(c.d,'#120c18',.42),WH='#f4f2ee',at=(x,y)=>x<0||y<0||x>=CW||y>=CH?null:G[y*CW+x],lw=lumO([1,3,5].map(i=>parseInt(c.b.substr(i,2),16)))>170,fc=face.c,vert=face.v;
  const m=ctx;ctx=x2;x2.save();x2.translate(0,12);try{
@@ -789,7 +789,7 @@ function cPaint(x2,c,st,G,face){const pt=c.pt!=null?c.pt:(c.st?1:0),OUT=mix(c.d,
   if(r==='I')col='#e8949f';
   else if(r==='C'||r==='M')col=pt===4||pt===7||(pt===5&&lw)?WH:pt===6&&r==='M'?mix(c.b,c.d,.75):c.w;
   else if(r==='P')col=pt===4||pt===7||(pt===5&&lw)?WH:pt===6?c.d:mix(c.b,c.w,.5);
-  else if(pt===7&&face.blaze&&r==='D'&&Math.abs(x-32)<=Math.max(0,(y-(fc[1]-9))*.45)&&y<=fc[1]+2)col=WH;
+  else if(pt===7&&face.blaze&&r==='D'&&Math.abs(x-fc[0])<=Math.max(0,(y-(fc[1]-9))*.45)&&y<=fc[1]+2)col=WH;
   else if(pt===1||pt===7){const s=vert?(x+Math.sin(y*.4)*1.6+40)%5:(y+Math.sin(x*.4)*1.6+40)%5;if((r==='B'||r==='H')&&s<1.6)col=c.d;if(r==='L'&&(vert?x:y)%4===0)col=c.d;if(r==='T'&&((x+y)%5)<2)col=c.d;if(r==='D'&&face.stripes&&face.stripes(x,y))col=c.d}
   else if(pt===2){if(r!=='E'&&hs(Math.floor(x/3),Math.floor(y/3))<.24&&(x+y)%3)col=c.d}
   else if(pt===3){if(nz(x*.3,y*.3)>.9)col=c.d}
@@ -824,8 +824,8 @@ const FACE={
   R(11,y-1,3,1,dk);R(10,y,1,2,dk);R(14,y,1,1,dk);R(11,y,3,2,I);R(12,y,1,2,'#141018');R(11,y,1,1,'#fffaf0');R(11,y+2,3,1,mix(c.b,'#1a1020',.4));
   R(4,y+3,2,1,'#d9708a');R(4,y+4,1,1,dk);R(5,y+5,2,1,dk);
   const wk=mix(c.w,'#ffffff',.5);for(let i=0;i<5;i++){R(4-i,y+5-Math.round(i/3),1,1,wk);R(5-i,y+7+Math.round(i/3),1,1,wk)}}}},
- sleep:(st)=>({c:[17,48],v:1,side:1,tip:x=>x<16,draw:(c)=>{const dk='#22141c';R(10,46,1,1,dk);R(11,47,4,1,dk);R(15,46,1,1,dk);R(11,48,4,1,mix(c.b,'#1a1020',.3));R(6,49,2,1,'#d9708a');R(6,50,1,1,dk);R(7,51,2,1,dk);
-  const wk=mix(c.w,'#ffffff',.5);for(let i=0;i<4;i++)R(5-i,52+Math.round(i/3),1,1,wk)}})};
+ sleep:(st)=>({c:[19,46],v:1,blaze:1,tip:x=>x<30,draw:(c)=>{const dk='#22141c',n='#d9708a';R(13,45,1,1,dk);R(14,46,2,1,dk);R(16,45,1,1,dk);R(22,45,1,1,dk);R(23,46,2,1,dk);R(25,45,1,1,dk);R(18,48,3,1,n);R(19,49,1,1,mix(n,'#000000',.25));R(18,50,1,1,dk);R(20,50,1,1,dk);
+  const wk=mix(c.w,'#ffffff',.5);for(let i=0;i<4;i++){R(8-i,49+Math.round(i/3),1,1,wk);R(30+i,49+Math.round(i/3),1,1,wk)}}})};
 let BCC={},bcN=0;
 function bcImg(c,st){const k=[c.b,c.d,c.d2,c.w,c.e,c.pt,c.st,c.h,c.k,st.bob,st.blink,st.happy,st.ear,st.tail,st.pose,st.f].join('|');let im=BCC[k];if(im)return im;if(++bcN>160){BCC={};bcN=0}
  im=document.createElement('canvas');im.width=CW;im.height=CH+12;const ps=st.pose||'sit';cPaint(im.getContext('2d'),c,st,ps==='walk'?gWalk(st):ps==='sleep'?gSleep(st):gSit(st),FACE[ps](st));return BCC[k]=im}
@@ -1036,14 +1036,14 @@ function yVisit(dt){const v=yV;v.t-=dt;
  else if(v.s==='zoom'){yZt=1;if(v.t<=0)v.s='in'}
  else if(v.s==='in'){yZt=1;v.x-=24*dt;v.y=210;if(v.x<=356){Object.assign(v,{s:'hop',t:.7,h0:[v.x,210],h1:[338,197]})}}
  else if(v.s==='hop'||v.s==='hopo'){const p=1-Math.max(0,v.t)/.7,[a,b]=v.s==='hop'?[v.h0,v.h1]:[v.h1,v.h0];v.x=a[0]+(b[0]-a[0])*p;v.y=a[1]+(b[1]-a[1])*p-Math.sin(p*Math.PI)*16;v.bed=v.s==='hop'?p>.55:p<.45;if(v.t<=0){if(v.s==='hop')Object.assign(v,{s:'sit',t:45+Math.random()*30,x:338,y:197,sl:0,bed:1});else Object.assign(v,{s:'out',bed:0,y:210})}}
- else if(v.s==='sit'){yZt=1;v.sl+=dt;v.bl-=dt;if(v.bl<-3-Math.random()*3)v.bl=.15;v.zt-=dt;if(v.sl>6&&v.zt<=0&&v.t>4){v.zt=2.4;yZ.push({x:v.x-20,y:v.y-34,t:0})}if(v.t<=0)Object.assign(v,{s:'hopo',t:.7,h0:[362,210],h1:[338,197]})}
+ else if(v.s==='sit'){yZt=1;v.sl+=dt;v.bl-=dt;if(v.bl<-3-Math.random()*3)v.bl=.15;v.zt-=dt;if(v.sl>6&&v.zt<=0&&v.t>4){v.zt=2.4;yZ.push({x:v.x-14,y:v.y-40,t:0})}if(v.t<=0)Object.assign(v,{s:'hopo',t:.7,h0:[362,210],h1:[338,197]})}
  else if(v.s==='out'){v.x+=26*dt;v.y=210;if(v.x>430)Object.assign(v,{s:'back',t:1.5})}
  else if(v.s==='back'){yZt=0;if(v.t<=0)Object.assign(v,{s:'wait',t:70+Math.random()*80})}}
 // walks in (4-frame walk), sits, curls up asleep, wakes up, walks back out facing the other way
 function yCat(){const v=yV;if(!v.c||!['in','hop','sit','hopo','out'].includes(v.s))return;const asleep=v.s==='sit'&&v.sl>4&&v.t>3,walk=v.s!=='sit';
  const st=walk?{pose:'walk',f:v.s==='in'||v.s==='out'?Math.floor(v.x/6)&3:1,bob:0,blink:0,happy:0,ear:0,tail:0}:asleep?{pose:'sleep',bob:Math.sin(yT*1.4)>0?1:0,blink:0,happy:0,ear:0,tail:0}:{bob:0,blink:v.bl>0?1:0,happy:0,ear:0,tail:Math.round(Math.sin(yT*1.6)*2)};
  const x=yCatX;x.clearRect(0,0,CW,CH+12);x.globalCompositeOperation='source-over';x.drawImage(bcImg({...v.c,h:walk||asleep?0:v.c.h},st),0,0);x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(255,128,48,${.1+.12*yFl})`;x.fillRect(0,0,CW,CH+12);x.fillStyle='rgba(18,10,30,.22)';x.fillRect(0,0,CW,CH+12);x.globalCompositeOperation='source-over';
- const flip=v.s==='out'||v.s==='hopo',dx=Math.round(v.x-32),dy=Math.round(v.y-71);if(flip){yx.save();yx.translate(dx+CW,dy);yx.scale(-1,1);yx.drawImage(yCatC,0,0);yx.restore()}else yx.drawImage(yCatC,dx,dy)}
+ const flip=v.s==='out'||v.s==='hopo',dx=Math.round(v.x-32),dy=Math.round(v.y-71)-(asleep?6:0);if(flip){yx.save();yx.translate(dx+CW,dy);yx.scale(-1,1);yx.drawImage(yCatC,0,0);yx.restore()}else yx.drawImage(yCatC,dx,dy)}
 function yFrame(dt){if(!yWC)yInit();yT+=dt;yFA+=dt;let n=0;while(yFA>1/40&&n<3){yFA-=1/40;yFireStep();n++}if(yFA>1/40)yFA=0;
  yFlN-=dt;if(yFlN<=0){yFlN=.06+Math.random()*.1;yFlT=.35+Math.random()*.65}yFl+=(yFlT-yFl)*Math.min(1,dt*9);
  if(ac)while(yPops.length&&yPops[0]<=ac.currentTime){yPops.shift();ySpark(6+Math.random()*8|0,1);yFl=Math.min(1,yFl+.35)}
